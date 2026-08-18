@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   if (!payload) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const body = await req.json();
-  const { title, slug, excerpt, content, image, status } = body;
+  const { title, slug, excerpt, content, image, pdfUrl, pdfName, status } = body;
 
   if (!title || !slug) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -70,6 +70,8 @@ export async function POST(req: NextRequest) {
       excerpt,
       content,
       image,
+      pdfUrl,
+      pdfName,
       status: status ?? PostStatus.DRAFT,
       publishedAt: status === PostStatus.PUBLISHED ? new Date() : null,
       userId: payload.id,

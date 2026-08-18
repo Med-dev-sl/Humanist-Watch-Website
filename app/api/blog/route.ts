@@ -13,6 +13,8 @@ export async function GET() {
       excerpt: true,
       content: true,
       image: true,
+      pdfUrl: true,
+      pdfName: true,
       publishedAt: true,
       createdAt: true,
     },

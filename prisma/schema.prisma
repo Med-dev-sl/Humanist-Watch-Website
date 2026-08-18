@@ -168,6 +168,8 @@ model BlogPost {
   excerpt   String?
   content   String?
   image     String?
+  pdfUrl    String?
+  pdfName   String?
   status    PostStatus @default(DRAFT)
   publishedAt DateTime?
   createdAt DateTime   @default(now())

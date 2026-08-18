@@ -13,6 +13,8 @@ type BlogPost = {
   excerpt: string | null;
   content: string | null;
   image: string | null;
+  pdfUrl: string | null;
+  pdfName: string | null;
   publishedAt: string | null;
   createdAt: string;
 };
@@ -152,6 +154,34 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
                 </div>
               ))}
             </div>
+
+            {post.pdfUrl && (
+              <div className="mt-10 flex items-center justify-between gap-4 rounded-2xl border border-primary/15 bg-primary/[0.03] p-5 sm:p-6">
+                <div className="flex min-w-0 items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-500/10">
+                    <svg className="h-6 w-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                    </svg>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-heading text-sm font-semibold text-primary">Download Attachment</p>
+                    <p className="truncate text-sm text-zinc-500">{post.pdfName || "Attached PDF"}</p>
+                  </div>
+                </div>
+                <a
+                  href={post.pdfUrl}
+                  download={post.pdfName || true}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:translate-y-[-2px] hover:bg-primary-dark hover:shadow-xl"
+                >
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                  </svg>
+                  Download PDF
+                </a>
+              </div>
+            )}
           </div>
         </SlideIn>
       </section>

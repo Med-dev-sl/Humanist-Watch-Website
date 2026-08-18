@@ -11,7 +11,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    const ext = file.name.split(".").pop() || "jpg";
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf"];
+    if (!allowedTypes.includes(file.type)) {
+      return NextResponse.json(
+        { error: "Invalid file type. Only images and PDFs are allowed." },
+        { status: 400 }
+      );
+    }
+
+    const ext = file.name.split(".").pop() || (file.type === "application/pdf" ? "pdf" : "jpg");
     const key = `${folder}/${crypto.randomUUID()}.${ext}`;
 
     const blob = await put(key, file, {

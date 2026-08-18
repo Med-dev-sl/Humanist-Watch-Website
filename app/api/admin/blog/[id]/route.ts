@@ -39,7 +39,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const { id } = await params;
   const body = await req.json();
-  const { title, slug, excerpt, content, image, status } = body;
+  const { title, slug, excerpt, content, image, pdfUrl, pdfName, status } = body;
 
   if (slug) {
     const existing = await prisma.blogPost.findUnique({ where: { slug } });
@@ -54,6 +54,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   if (excerpt !== undefined) data.excerpt = excerpt;
   if (content !== undefined) data.content = content;
   if (image !== undefined) data.image = image;
+  if (pdfUrl !== undefined) data.pdfUrl = pdfUrl;
+  if (pdfName !== undefined) data.pdfName = pdfName;
   if (status !== undefined) {
     data.status = status;
     if (status === PostStatus.PUBLISHED) {
