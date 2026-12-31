@@ -14950,7 +14950,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("section", { className: "relative overflow-hidden py-16 sm:py-20 lg:py-24", children: [
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "pointer-events-none absolute inset-0 bg-grid-light opacity-50" }),
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "grid gap-8 lg:grid-cols-12 lg:gap-10", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Reveal, { direction: "right", className: "lg:col-span-4", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "relative lg:sticky lg:top-28", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Reveal, { direction: "right", className: "lg:col-span-4", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "relative mx-auto max-w-sm lg:sticky lg:top-28 lg:max-w-none", children: [
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "absolute -left-2.5 -top-2.5 h-full w-full border-2 border-void bg-flare" }),
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "relative border-2 border-void bg-acid p-2.5 shadow-brutal-lg sm:p-3", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "relative aspect-[4/5] w-full overflow-hidden border-2 border-void bg-void text-bone", children: [
               member.image ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(

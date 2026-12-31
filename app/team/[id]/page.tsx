@@ -96,7 +96,7 @@ export default function MemberDetail({ params }: { params: Promise<{ id: string 
         <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
             <Reveal direction="right" className="lg:col-span-4">
-              <div className="relative lg:sticky lg:top-28">
+              <div className="relative mx-auto max-w-sm lg:sticky lg:top-28 lg:max-w-none">
                 <div className="absolute -left-2.5 -top-2.5 h-full w-full border-2 border-void bg-flare" />
                 <div className="relative border-2 border-void bg-acid p-2.5 shadow-brutal-lg sm:p-3">
                   <div className="relative aspect-[4/5] w-full overflow-hidden border-2 border-void bg-void text-bone">
