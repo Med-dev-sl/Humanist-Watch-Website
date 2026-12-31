@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Header from "@/app/components/header";
 import Footer from "@/app/components/footer";
 import ScrollToTop from "@/app/components/scroll-to-top";
+import ScrollProgress from "@/app/components/scroll-progress";
 
 function LayoutInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -16,8 +17,9 @@ function LayoutInner({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <ScrollProgress />
       <Header />
-      <main className="flex-1 overflow-x-hidden">{children}</main>
+      <main className="flex-1 overflow-x-clip">{children}</main>
       <Footer />
       <ScrollToTop />
     </>
