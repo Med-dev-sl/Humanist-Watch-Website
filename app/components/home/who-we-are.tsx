@@ -161,7 +161,7 @@ export default function WhoWeAre() {
               <div className="mt-9 flex flex-wrap items-center gap-5">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-acid shadow-[6px_6px_0_0_#d9ff43] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#d9ff43]"
+                  className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-acid shadow-[6px_6px_0_0_#ffffff] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#ffffff]"
                 >
                   Our full story
                   <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">

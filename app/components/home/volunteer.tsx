@@ -13,7 +13,7 @@ const perks = [
 ];
 
 const inputClass =
-  "w-full border-2 border-void bg-white px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:shadow-[4px_4px_0_0_#d9ff43]";
+  "w-full border-2 border-void bg-white px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:shadow-[4px_4px_0_0_#ffffff]";
 
 function Star({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -149,7 +149,7 @@ export default function Volunteer() {
                 <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
                   <button
                     onClick={() => setFormOpen(true)}
-                    className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-acid shadow-[6px_6px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#ff5b2e]"
+                    className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-acid shadow-[6px_6px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#3d84f7]"
                   >
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
@@ -238,7 +238,7 @@ export default function Volunteer() {
             role="dialog"
             aria-modal="true"
             aria-label="Volunteer application"
-            className="animate-panel-in relative z-10 w-full max-w-xl border-2 border-void bg-bone shadow-[10px_10px_0_0_#d9ff43]"
+            className="animate-panel-in relative z-10 w-full max-w-xl border-2 border-void bg-bone shadow-[10px_10px_0_0_#ffffff]"
           >
             <div className="relative overflow-hidden border-b-2 border-void bg-acid px-6 pb-6 pt-7 text-void sm:px-8">
               <div className="pointer-events-none absolute -right-6 -top-8 select-none font-display text-[8rem] leading-none text-void/[0.08]">
@@ -380,7 +380,7 @@ export default function Volunteer() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="group inline-flex items-center gap-2.5 border-2 border-void bg-void px-7 py-3 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid shadow-[4px_4px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#ff5b2e] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="group inline-flex items-center gap-2.5 border-2 border-void bg-void px-7 py-3 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid shadow-[4px_4px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#3d84f7] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {saving ? (
                       <>

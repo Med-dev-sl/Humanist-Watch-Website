@@ -155,7 +155,7 @@ export default function Header() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/donate"
-              className="group relative hidden items-center gap-2 border-2 border-void bg-acid px-5 py-2.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.14em] text-void shadow-[4px_4px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#ff5b2e] md:inline-flex"
+              className="group relative hidden items-center gap-2 border-2 border-void bg-acid px-5 py-2.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.14em] text-void shadow-[4px_4px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#3d84f7] md:inline-flex"
             >
               Donate
               <span className="flex h-5 w-5 items-center justify-center border-2 border-void bg-void text-acid transition-transform duration-300 group-hover:rotate-45">
@@ -261,7 +261,7 @@ export default function Header() {
             <Link
               href="/donate"
               onClick={() => setMenuOpen(false)}
-              className="mt-7 flex items-center justify-center gap-3 border-2 border-void bg-acid px-6 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.18em] text-void shadow-[6px_6px_0_0_#ff5b2e]"
+              className="mt-7 flex items-center justify-center gap-3 border-2 border-void bg-acid px-6 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.18em] text-void shadow-[6px_6px_0_0_#3d84f7]"
             >
               Support our work
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">

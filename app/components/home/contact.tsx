@@ -5,7 +5,7 @@ import Reveal from "@/app/components/reveal";
 import SectionLabel from "@/app/components/section-label";
 
 const inputClass =
-  "w-full border-2 border-void bg-bone px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:bg-white focus:shadow-[4px_4px_0_0_#d9ff43]";
+  "w-full border-2 border-void bg-bone px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:bg-white focus:shadow-[4px_4px_0_0_#ffffff]";
 
 const contactInfo = [
   {
@@ -319,7 +319,7 @@ export default function ContactSection() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid shadow-[5px_5px_0_0_#d9ff43] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#d9ff43] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid shadow-[5px_5px_0_0_#ffffff] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#ffffff] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {saving ? (
                         <>

@@ -98,7 +98,7 @@ export default function Footer() {
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href="/donate"
-              className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-void shadow-[6px_6px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#ff5b2e]"
+              className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-void shadow-[6px_6px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#3d84f7]"
             >
               Donate now
               <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">

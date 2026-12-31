@@ -15,7 +15,7 @@ export default function ScrollToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-6 right-6 z-[90] flex h-12 w-12 items-center justify-center border-2 border-void bg-acid text-void shadow-[4px_4px_0_0_#07080a] transition-all duration-300 hover:-translate-y-1 hover:bg-flare sm:bottom-8 sm:right-8 ${
+      className={`fixed bottom-6 right-6 z-[90] flex h-12 w-12 items-center justify-center border-2 border-void bg-acid text-void shadow-[4px_4px_0_0_#0b1f38] transition-all duration-300 hover:-translate-y-1 hover:bg-flare sm:bottom-8 sm:right-8 ${
         visible ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-4 scale-75 opacity-0"
       }`}
       aria-label="Scroll to top"

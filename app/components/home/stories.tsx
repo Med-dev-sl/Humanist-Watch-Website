@@ -156,7 +156,7 @@ export default function Stories() {
               <button
                 key={`${story.id}-${i}`}
                 onClick={() => setSelected(story)}
-                className={`group/card relative w-[280px] shrink-0 border-2 border-void p-2.5 text-left shadow-brutal-lg transition-all duration-500 hover:-translate-y-2 hover:rotate-0 hover:shadow-[14px_14px_0_0_#07080a] sm:w-[330px] ${
+                className={`group/card relative w-[280px] shrink-0 border-2 border-void p-2.5 text-left shadow-brutal-lg transition-all duration-500 hover:-translate-y-2 hover:rotate-0 hover:shadow-[14px_14px_0_0_#0b1f38] sm:w-[330px] ${
                   i % 2 === 0 ? "rotate-[1.4deg]" : "rotate-[-1.4deg]"
                 } ${i % 2 === 0 ? "bg-bone text-void" : "bg-void text-bone"}`}
               >
@@ -234,7 +234,7 @@ export default function Stories() {
             className="absolute inset-0 animate-fade-in bg-void/80 backdrop-blur-sm"
             onClick={() => setSelected(null)}
           />
-          <div className="animate-panel-in relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto border-2 border-void bg-bone text-void shadow-[10px_10px_0_0_#d9ff43]">
+          <div className="animate-panel-in relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto border-2 border-void bg-bone text-void shadow-[10px_10px_0_0_#ffffff]">
             <div className="relative h-44 w-full overflow-hidden border-b-2 border-void bg-acid sm:h-52">
               {selected.image ? (
                 <Image

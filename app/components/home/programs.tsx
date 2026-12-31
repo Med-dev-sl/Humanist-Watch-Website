@@ -349,7 +349,7 @@ export default function Programs() {
                   <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t-2 border-bone/15 pt-6">
                     <Link
                       href={`/programs/${active.slug}`}
-                      className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-6 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void shadow-[5px_5px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#ff5b2e]"
+                      className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-6 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void shadow-[5px_5px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#3d84f7]"
                     >
                       Explore this program
                       <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">

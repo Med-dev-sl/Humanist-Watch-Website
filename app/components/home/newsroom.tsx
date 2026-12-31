@@ -285,7 +285,7 @@ export default function Newsroom() {
               <Reveal>
                 <Link
                   href={featured.href}
-                  className="group flex h-full flex-col border-2 border-void bg-void p-2.5 text-bone shadow-brutal-acid transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_0_#d9ff43]"
+                  className="group flex h-full flex-col border-2 border-void bg-void p-2.5 text-bone shadow-brutal-acid transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_0_#ffffff]"
                 >
                   <div className="relative h-60 w-full overflow-hidden border-2 border-void bg-carbon sm:h-72 lg:h-80">
                     {featured.image ? (

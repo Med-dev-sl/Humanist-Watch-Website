@@ -51,10 +51,10 @@ const FALLBACK_TEAM: TeamMember[] = [
 ];
 
 const tones = [
-  { bg: "bg-acid", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#d9ff43]" },
-  { bg: "bg-flare", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#ff5b2e]" },
-  { bg: "bg-cobalt", ink: "text-bone", shadow: "hover:shadow-[10px_10px_0_0_#4d6bff]" },
-  { bg: "bg-bone", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#f3efe6]" },
+  { bg: "bg-acid", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#ffffff]" },
+  { bg: "bg-flare", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#3d84f7]" },
+  { bg: "bg-cobalt", ink: "text-bone", shadow: "hover:shadow-[10px_10px_0_0_#1d4ed8]" },
+  { bg: "bg-bone", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#f4f7fb]" },
 ];
 
 function initials(name: string) {

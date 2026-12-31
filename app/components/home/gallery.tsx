@@ -104,7 +104,7 @@ export default function GallerySection() {
             </p>
             <Link
               href="/gallery"
-              className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-5 py-3 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void shadow-[5px_5px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#ff5b2e]"
+              className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-5 py-3 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void shadow-[5px_5px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#3d84f7]"
             >
               View full gallery
               <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
@@ -172,7 +172,7 @@ export default function GallerySection() {
           aria-label="Gallery lightbox"
         >
           <div className="absolute inset-0 animate-fade-in bg-void/90 backdrop-blur-sm" onClick={close} />
-          <div className="animate-panel-in relative z-10 w-full max-w-4xl border-2 border-void bg-bone p-2.5 text-void shadow-[10px_10px_0_0_#d9ff43] sm:p-3">
+          <div className="animate-panel-in relative z-10 w-full max-w-4xl border-2 border-void bg-bone p-2.5 text-void shadow-[10px_10px_0_0_#ffffff] sm:p-3">
             <div className="flex items-center justify-between border-b-2 border-void px-1 pb-2.5">
               <span className="kicker text-void">
                 Frame {String(activeIndex + 1).padStart(2, "0")} / {String(featured.length).padStart(2, "0")}
