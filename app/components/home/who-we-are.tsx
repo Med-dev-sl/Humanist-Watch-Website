@@ -129,12 +129,12 @@ export default function WhoWeAre() {
                         />
                         Our {t}
                         {t === "mission" && (
-                          <span className="ml-1 hidden font-mono text-[9px] text-current/50 sm:inline">
+                          <span className="ml-1 hidden font-mono text-[9px] opacity-50 sm:inline">
                             [M]
                           </span>
                         )}
                         {t === "vision" && (
-                          <span className="ml-1 hidden font-mono text-[9px] text-current/50 sm:inline">
+                          <span className="ml-1 hidden font-mono text-[9px] opacity-50 sm:inline">
                             [V]
                           </span>
                         )}
