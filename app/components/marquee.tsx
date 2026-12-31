@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 
 export default function Marquee({
   children,
-  duration = 36,
+  duration = 32,
   reverse = false,
   pauseOnHover = true,
   className = "",

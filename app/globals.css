@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* ---------- Local brand fonts (used across the site) ---------- */
 @font-face {
   font-family: "Lato";
   src: url("/Assets/Fonts/Lato-Regular.ttf") format("truetype");
@@ -80,22 +81,45 @@
   font-display: swap;
 }
 
+/* ---------- New home design fonts ---------- */
+@font-face {
+  font-family: "Anton";
+  src: url("/Assets/Fonts/Anton-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SpaceGrotesk";
+  src: url("/Assets/Fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrainsMono";
+  src: url("/Assets/Fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0d1b2a;
   --primary: #16355c;
   --primary-dark: #0b1f38;
   --primary-light: #2f6db3;
-  --ink: #0b1c30;
-  --ink-soft: #33475e;
-  --cream: #f6f1e7;
-  --paper: #fcfaf5;
-  --sand: #eadfcd;
-  --gold: #e8a33d;
-  --gold-light: #f7cd7d;
-  --coral: #dc5a3c;
-  --sage: #2f7d6d;
-  --sage-light: #dcebe5;
+
+  /* Neo-pop palette for the new home experience */
+  --void: #07080a;
+  --carbon: #111317;
+  --bone: #f3efe6;
+  --acid: #d9ff43;
+  --flare: #ff5b2e;
+  --cobalt: #4d6bff;
 }
 
 @theme inline {
@@ -104,20 +128,19 @@
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
   --color-primary-light: var(--primary-light);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-cream: var(--cream);
-  --color-paper: var(--paper);
-  --color-sand: var(--sand);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-coral: var(--coral);
-  --color-sage: var(--sage);
-  --color-sage-light: var(--sage-light);
+  --color-void: var(--void);
+  --color-carbon: var(--carbon);
+  --color-bone: var(--bone);
+  --color-acid: var(--acid);
+  --color-flare: var(--flare);
+  --color-cobalt: var(--cobalt);
 
   --font-sans: "Lato", sans-serif;
   --font-heading: "PlayfairDisplay", serif;
   --font-alt: "CormorantGaramond", serif;
+  --font-display: "Anton", "Arial Narrow", "Lato", sans-serif;
+  --font-grotesk: "SpaceGrotesk", "Lato", sans-serif;
+  --font-mono: "JetBrainsMono", ui-monospace, "SFMono-Regular", monospace;
 
   --animate-fade-in: fade-in 0.6s ease-out;
   --animate-slide-up: slide-up 0.6s ease-out;
@@ -133,21 +156,19 @@
   --animate-float-slow: float 6s ease-in-out infinite;
   --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
 
-  --animate-marquee: marquee-x 36s linear infinite;
-  --animate-marquee-slow: marquee-x 64s linear infinite;
-  --animate-marquee-fast: marquee-x 22s linear infinite;
-  --animate-spin-slow: spin-slow 24s linear infinite;
+  --animate-marquee: marquee-x 30s linear infinite;
+  --animate-marquee-slow: marquee-x 60s linear infinite;
+  --animate-marquee-fast: marquee-x 18s linear infinite;
+  --animate-spin-slow: spin-slow 18s linear infinite;
   --animate-float-soft: float-soft 6s ease-in-out infinite;
-  --animate-tilt-float: tilt-float 10s ease-in-out infinite;
   --animate-blob: blob-drift 16s ease-in-out infinite;
-  --animate-word-in: word-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-panel-in: panel-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-line-grow: line-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-panel-in: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-word-in: word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
   --animate-scroll-dot: scroll-dot 1.8s ease-in-out infinite;
-  --animate-soft-pulse: soft-pulse 5s ease-in-out infinite;
-  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-blink: blink 1.6s steps(2, start) infinite;
+  --animate-shimmer: shimmer 2s ease-in-out infinite;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -223,23 +244,13 @@
 
 @keyframes float-soft {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(-1.5deg); }
-}
-
-@keyframes tilt-float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-12px) rotate(2deg); }
+  50% { transform: translateY(-14px) rotate(-2deg); }
 }
 
 @keyframes blob-drift {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(26px, -20px) scale(1.07); }
-  66% { transform: translate(-20px, 16px) scale(0.95); }
-}
-
-@keyframes word-in {
-  from { transform: translateY(105%) rotate(2deg); opacity: 0; }
-  to { transform: translateY(0) rotate(0deg); opacity: 1; }
+  33% { transform: translate(30px, -22px) scale(1.08); }
+  66% { transform: translate(-24px, 18px) scale(0.94); }
 }
 
 @keyframes panel-in {
@@ -248,29 +259,29 @@
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes line-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes word-in {
+  from { transform: translateY(105%) rotate(2deg); opacity: 0; }
+  to { transform: translateY(0) rotate(0deg); opacity: 1; }
 }
 
 @keyframes pulse-ring {
   0% { transform: scale(0.85); opacity: 0.65; }
-  100% { transform: scale(1.65); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
 }
 
 @keyframes scroll-dot {
   0% { transform: translateY(0); opacity: 0; }
   30% { opacity: 1; }
-  100% { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(18px); opacity: 0; }
 }
 
-@keyframes soft-pulse {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.08); }
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
 }
 
 @keyframes shimmer {
@@ -291,12 +302,12 @@ body {
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--acid);
+  color: var(--void);
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--acid);
   outline-offset: 3px;
 }
 
@@ -310,6 +321,44 @@ img, video, iframe {
 }
 
 @layer utilities {
+  /* Poster typography */
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: 0.004em;
+    font-weight: 400;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .text-stroke-bone {
+    -webkit-text-stroke: 1.5px rgba(243, 239, 230, 0.85);
+    color: transparent;
+  }
+
+  .text-stroke-bone-soft {
+    -webkit-text-stroke: 1px rgba(243, 239, 230, 0.28);
+    color: transparent;
+  }
+
+  .text-stroke-void {
+    -webkit-text-stroke: 2px rgba(7, 8, 10, 0.85);
+    color: transparent;
+  }
+
+  .text-stroke-void-soft {
+    -webkit-text-stroke: 1px rgba(7, 8, 10, 0.22);
+    color: transparent;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -318,14 +367,39 @@ img, video, iframe {
     text-wrap: pretty;
   }
 
+  /* Hard neo-brutalist shadows */
+  .shadow-brutal-sm {
+    box-shadow: 4px 4px 0 0 var(--void);
+  }
+
+  .shadow-brutal {
+    box-shadow: 6px 6px 0 0 var(--void);
+  }
+
+  .shadow-brutal-lg {
+    box-shadow: 10px 10px 0 0 var(--void);
+  }
+
+  .shadow-brutal-acid {
+    box-shadow: 7px 7px 0 0 var(--acid);
+  }
+
+  .shadow-brutal-flare {
+    box-shadow: 7px 7px 0 0 var(--flare);
+  }
+
+  .shadow-brutal-bone {
+    box-shadow: 7px 7px 0 0 var(--bone);
+  }
+
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
   }
 
   .mask-fade-x-soft {
-    mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
   }
 
   .no-scrollbar {
@@ -337,58 +411,18 @@ img, video, iframe {
     display: none;
   }
 
-  .bg-dots-ink {
-    background-image: radial-gradient(rgba(11, 28, 48, 0.14) 1px, transparent 1px);
-    background-size: 22px 22px;
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(rgba(243, 239, 230, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243, 239, 230, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 
-  .bg-dots-cream {
-    background-image: radial-gradient(rgba(246, 241, 231, 0.12) 1px, transparent 1px);
-    background-size: 22px 22px;
-  }
-
-  .text-stroke-cream {
-    -webkit-text-stroke: 1px rgba(246, 241, 231, 0.24);
-    color: transparent;
-  }
-
-  .text-stroke-ink {
-    -webkit-text-stroke: 1px rgba(11, 28, 48, 0.18);
-    color: transparent;
-  }
-
-  .shadow-soft {
-    box-shadow: 0 28px 70px -32px rgba(11, 28, 48, 0.35);
-  }
-
-  .shadow-card {
-    box-shadow: 0 18px 50px -28px rgba(11, 28, 48, 0.35);
-  }
-
-  .shadow-gold {
-    box-shadow: 0 24px 60px -26px rgba(232, 163, 61, 0.65);
-  }
-
-  .glass-panel {
-    background: rgba(252, 250, 245, 0.82);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-  }
-
-  .link-sweep {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 0% 1.5px;
-    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .link-sweep:hover {
-    background-size: 100% 1.5px;
-  }
-
-  .pause-on-hover:hover > * {
-    animation-play-state: paused;
+  .bg-grid-light {
+    background-image:
+      linear-gradient(rgba(7, 8, 10, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(7, 8, 10, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 
   .grain {

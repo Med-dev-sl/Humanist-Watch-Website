@@ -4,21 +4,25 @@ export default function SectionLabel({
   className = "",
 }: {
   children: React.ReactNode;
-  tone?: "light" | "dark";
+  tone?: "light" | "dark" | "acid" | "flare";
   className?: string;
 }) {
   const styles =
     tone === "dark"
-      ? "border-cream/15 bg-cream/[0.06] text-cream/85"
-      : "border-ink/10 bg-white/70 text-primary";
+      ? "border-acid/40 text-acid"
+      : tone === "acid"
+        ? "border-void bg-void text-acid"
+        : tone === "flare"
+          ? "border-void bg-flare text-void"
+          : "border-void bg-void text-acid";
 
   return (
     <span
-      className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] ${styles} ${className}`}
+      className={`kicker inline-flex items-center gap-2.5 border-2 px-3 py-1.5 ${styles} ${className}`}
     >
       <span className="relative flex h-1.5 w-1.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
-        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-current" />
       </span>
       {children}
     </span>

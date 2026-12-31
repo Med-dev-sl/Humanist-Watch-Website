@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import Marquee from "@/app/components/marquee";
 
@@ -50,28 +49,31 @@ const socialLinks = [
 
 const values = ["Human Rights", "Dignity", "Justice", "Equality", "Opportunity", "Peace"];
 
+function Star({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={`${className} shrink-0`} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 0l2.6 8.2L23 10l-8.2 2.6L12 21l-2.8-8.4L1 10l8.4-1.8L12 0z" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-cream">
-      <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-sage/20 blur-3xl" />
-
-      {/* Kinetic values ticker */}
-      <div className="relative border-b border-cream/10 py-5">
-        <Marquee duration={40} className="mask-fade-x">
+    <footer className="relative overflow-hidden bg-void text-bone">
+      {/* Kinetic values belt */}
+      <div className="relative border-y-2 border-void bg-acid py-4 text-void">
+        <Marquee duration={36}>
           <div className="flex shrink-0 items-center">
             {values.map((value, i) => (
               <span key={value} className="flex items-center">
                 <span
-                  className={`px-6 font-heading text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl ${
-                    i % 2 === 0 ? "text-cream" : "text-stroke-cream"
+                  className={`display px-6 text-5xl sm:text-6xl lg:text-7xl ${
+                    i % 2 === 0 ? "text-void" : "text-stroke-void"
                   }`}
                 >
                   {value}
                 </span>
-                <svg className="h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0l2.6 8.2L23 10l-8.2 2.6L12 21l-2.8-8.4L1 10l8.4-1.8L12 0z" />
-                </svg>
+                <Star className="h-5 w-5 text-flare" />
               </span>
             ))}
           </div>
@@ -79,67 +81,78 @@ export default function Footer() {
       </div>
 
       {/* CTA band */}
-      <div className="relative mx-auto max-w-[90rem] px-4 pt-16 sm:px-6 lg:px-10 lg:pt-20">
-        <div className="grid items-end gap-8 border-b border-cream/10 pb-14 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-              <span className="h-px w-8 bg-gold/60" />
-              Stand with us
+      <div className="relative border-b-2 border-bone/15">
+        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-70" />
+        <div className="relative mx-auto flex max-w-[100rem] flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:py-20">
+          <div>
+            <span className="kicker inline-flex items-center gap-2.5 border-2 border-acid/40 px-3 py-1.5 text-acid">
+              <span className="inline-block h-1.5 w-1.5 animate-blink bg-flare" />
+              Make your move
             </span>
-            <h2 className="mt-5 max-w-2xl font-heading text-4xl font-bold leading-[1.05] tracking-tight text-cream sm:text-5xl lg:text-6xl">
-              Let&apos;s build a fairer Sierra Leone,{" "}
-              <span className="italic text-gold">together.</span>
+            <h2 className="mt-5 max-w-4xl text-balance font-display text-[clamp(2.9rem,7vw,6.4rem)] uppercase leading-[0.88] text-bone">
+              Change doesn&apos;t wait.
+              <br />
+              <span className="text-acid">Neither should you.</span>
             </h2>
           </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+          <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href="/donate"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light"
+              className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-void shadow-[6px_6px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#ff5b2e]"
             >
               Donate now
-              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2.5 rounded-full border border-cream/20 px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+              className="inline-flex items-center gap-3 border-2 border-bone/30 px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-bone transition-all duration-200 hover:border-acid hover:text-acid"
             >
-              Get in touch
+              Talk to us
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Main footer */}
-      <div className="relative mx-auto max-w-[90rem] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-4">
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white shadow-lg ring-2 ring-gold/30 transition-transform duration-500 group-hover:rotate-[-8deg]">
-                <Image
-                  src="/Huwasal Logo.png"
-                  alt="Humanist Watch Salone"
-                  width={56}
-                  height={56}
-                  className="h-full w-full object-cover"
-                />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="font-heading text-xl font-bold text-cream">
-                  Humanist Watch <span className="italic text-gold">Salone</span>
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-cream/40">
-                  Since 2003 · Kenema
-                </span>
+      {/* Main footer grid */}
+      <div className="relative mx-auto max-w-[100rem] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <span className="display text-4xl text-bone">
+                HUWASAL<span className="text-acid">.</span>
               </span>
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/55">
-              Empowering marginalized communities, promoting human rights, and
-              fostering sustainable development across Sierra Leone since 2003.
+            <p className="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-acid">
+              Humanist Watch Salone · Est. 2003
             </p>
-            <div className="mt-6 flex items-center gap-2.5">
+            <p className="mt-5 max-w-md font-grotesk text-sm leading-relaxed text-bone/55">
+              A community-rooted human rights and development organisation
+              working across Sierra Leone to unlock dignity, equality and
+              opportunity for all.
+            </p>
+
+            <div className="mt-7 space-y-2 font-grotesk text-sm text-bone/75">
+              <p className="flex items-start gap-2.5">
+                <span className="mt-1 inline-block h-2 w-2 shrink-0 rotate-45 bg-acid" />
+                29 Swaray Street, Kenema, Sierra Leone
+              </p>
+              <p className="flex items-start gap-2.5">
+                <span className="mt-1 inline-block h-2 w-2 shrink-0 rotate-45 bg-flare" />
+                <a href="mailto:info@huwasal.com" className="transition-colors hover:text-acid">
+                  info@huwasal.com
+                </a>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <span className="mt-1 inline-block h-2 w-2 shrink-0 rotate-45 bg-acid" />
+                <a href="tel:+23276582937" className="transition-colors hover:text-acid">
+                  +232 76 582 937 / +232 90 582 937
+                </a>
+              </p>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-2">
               {socialLinks.map((s) => (
                 <a
                   key={s.label}
@@ -147,9 +160,9 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/10 bg-cream/[0.03] text-cream/60 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-ink"
+                  className="flex h-10 w-10 items-center justify-center border-2 border-bone/20 text-bone/65 transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:bg-acid hover:text-void"
                 >
-                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={s.d} />
                   </svg>
                 </a>
@@ -157,100 +170,96 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h3 className="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
-              Explore
-            </h3>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="link-sweep text-sm text-cream/60 transition-colors duration-200 hover:text-cream"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-2 lg:pl-10">
+            <div>
+              <h3 className="kicker flex items-center gap-2.5 border-b-2 border-bone/15 pb-3 text-bone/45">
+                <span className="h-1.5 w-1.5 bg-acid" />
+                Explore
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {quickLinks.map((link, i) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="group flex items-center gap-3 font-grotesk text-[15px] font-medium text-bone/70 transition-colors hover:text-acid"
+                    >
+                      <span className="font-mono text-[9px] font-bold text-bone/30 transition-colors group-hover:text-flare">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {link.label}
+                      <svg className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Focus areas */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
-              Our Focus
-            </h3>
-            <ul className="space-y-3">
-              {focusLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="link-sweep text-sm text-cream/60 transition-colors duration-200 hover:text-cream"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div>
+              <h3 className="kicker flex items-center gap-2.5 border-b-2 border-bone/15 pb-3 text-bone/45">
+                <span className="h-1.5 w-1.5 bg-flare" />
+                Focus areas
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {focusLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="group flex items-center gap-3 font-grotesk text-[15px] font-medium text-bone/70 transition-colors hover:text-acid"
+                    >
+                      <span className="inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-acid/60 transition-transform duration-300 group-hover:rotate-[135deg] group-hover:bg-flare" />
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
 
-          {/* Contact Info */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
-              Reach us
-            </h3>
-            <ul className="space-y-4 text-sm text-cream/60">
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cream/[0.06] text-gold">
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              <div className="mt-8 border-2 border-bone/15 bg-bone/[0.03] p-4">
+                <p className="kicker text-bone/40">Newsletter</p>
+                <p className="mt-2 font-grotesk text-sm leading-relaxed text-bone/65">
+                  Stories from the field, straight to your inbox.
+                </p>
+                <Link
+                  href="/contact"
+                  className="mt-3 inline-flex items-center gap-2 font-grotesk text-xs font-bold uppercase tracking-[0.14em] text-acid transition-colors hover:text-bone"
+                >
+                  Get in touch
+                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
-                </span>
-                <span>29 Swaray Street, Kenema, Sierra Leone</span>
-              </li>
-              <li>
-                <a href="mailto:info@huwasal.com" className="flex items-center gap-3 transition-colors hover:text-gold">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cream/[0.06] text-gold">
-                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                    </svg>
-                  </span>
-                  info@huwasal.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+23276582937" className="flex items-center gap-3 transition-colors hover:text-gold">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cream/[0.06] text-gold">
-                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                    </svg>
-                  </span>
-                  +232 76 582 937 / +232 90 582 937
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cream/[0.06] text-gold">
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </span>
-                Mon – Fri: 8:00 AM – 5:00 PM
-              </li>
-            </ul>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="relative border-t border-cream/10">
-        <div className="mx-auto flex max-w-[90rem] flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-cream/40 sm:flex-row sm:px-6 sm:text-left lg:px-10">
-          <p>&copy; {new Date().getFullYear()} Humanist Watch Salone. All rights reserved.</p>
-          <p className="flex items-center gap-2">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
-            Designed with care for the people of Sierra Leone.
-          </p>
+      {/* Giant outline wordmark */}
+      <div className="relative overflow-hidden border-t-2 border-bone/15 py-2" aria-hidden="true">
+        <div className="display select-none whitespace-nowrap text-center text-[clamp(4rem,15vw,14rem)] leading-[0.85] text-stroke-bone-soft">
+          HUMANIST WATCH SALONE
+        </div>
+      </div>
+
+      {/* Legal bar */}
+      <div className="relative border-t-2 border-bone/15">
+        <div className="mx-auto flex max-w-[100rem] flex-col gap-3 px-4 py-5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-bone/40 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p>© {new Date().getFullYear()} Humanist Watch Salone. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/about" className="transition-colors hover:text-acid">
+              About
+            </Link>
+            <Link href="/careers" className="transition-colors hover:text-acid">
+              Careers
+            </Link>
+            <Link href="/contact" className="transition-colors hover:text-acid">
+              Contact
+            </Link>
+            <Link href="/login" className="transition-colors hover:text-acid">
+              Admin
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

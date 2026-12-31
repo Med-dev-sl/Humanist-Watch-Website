@@ -2,23 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Direction = "up" | "down" | "left" | "right" | "zoom" | "fade" | "blur";
+type Direction = "up" | "down" | "left" | "right" | "zoom" | "fade" | "blur" | "skew";
 
 const hiddenTransform: Record<Direction, string> = {
-  up: "translate3d(0, 38px, 0)",
-  down: "translate3d(0, -38px, 0)",
-  left: "translate3d(46px, 0, 0)",
-  right: "translate3d(-46px, 0, 0)",
-  zoom: "scale(0.92)",
+  up: "translate3d(0, 44px, 0)",
+  down: "translate3d(0, -44px, 0)",
+  left: "translate3d(56px, 0, 0)",
+  right: "translate3d(-56px, 0, 0)",
+  zoom: "scale(0.9)",
   fade: "none",
   blur: "translate3d(0, 26px, 0)",
+  skew: "translate3d(0, 40px, 0) skewY(2.5deg)",
 };
 
 export default function Reveal({
   children,
   direction = "up",
   delay = 0,
-  duration = 850,
+  duration = 800,
   className = "",
   once = true,
 }: {
@@ -37,12 +38,7 @@ export default function Reveal({
     if (!el) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setVisible(true);
-      return;
-    }
-
-    if (typeof IntersectionObserver === "undefined") {
+    if (reduce || typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
@@ -56,7 +52,7 @@ export default function Reveal({
           setVisible(false);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
     );
 
     observer.observe(el);
@@ -70,11 +66,11 @@ export default function Reveal({
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "none" : hiddenTransform[direction],
-        filter: visible ? "none" : direction === "blur" ? "blur(10px)" : "none",
+        filter: visible ? "none" : direction === "blur" ? "blur(12px)" : "none",
         transitionProperty: "opacity, transform, filter",
         transitionDuration: `${duration}ms`,
         transitionDelay: `${delay}ms`,
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
         willChange: visible ? "auto" : "opacity, transform",
       }}
     >

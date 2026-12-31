@@ -1,34 +1,29 @@
-import HeroCarousel from "@/app/components/hero-carousel";
-import WhoWeAreSection from "@/app/components/who-we-are-section";
-import ProgramsSection from "@/app/components/programs-section";
-import EventsSection from "@/app/components/events-section";
-import BlogSection from "@/app/components/blog-section";
-import TeamSection from "@/app/components/team-section";
-import PartnersSection from "@/app/components/partners-section";
-import VolunteerSection from "@/app/components/volunteer-section";
-import ContactSection from "@/app/components/contact-section";
-import BeneficiariesSection from "@/app/components/beneficiaries-section";
-import GallerySection from "@/app/components/gallery-section";
-import SlideIn from "@/app/components/slide-in";
+import Hero from "@/app/components/home/hero";
+import Stats from "@/app/components/home/stats";
+import WhoWeAre from "@/app/components/home/who-we-are";
+import Programs from "@/app/components/home/programs";
+import Stories from "@/app/components/home/stories";
+import Newsroom from "@/app/components/home/newsroom";
+import Team from "@/app/components/home/team";
+import Partners from "@/app/components/home/partners";
+import GallerySection from "@/app/components/home/gallery";
+import Volunteer from "@/app/components/home/volunteer";
+import ContactSection from "@/app/components/home/contact";
 
 export default function Home() {
   return (
     <>
-      <HeroCarousel />
-      <SlideIn>
-        <WhoWeAreSection />
-      </SlideIn>
-      <SlideIn direction="left">
-        <ProgramsSection />
-      </SlideIn>
-      <BlogSection />
-      <EventsSection />
-      <TeamSection />
-      <PartnersSection />
-      <VolunteerSection />
-      <ContactSection />
-      <BeneficiariesSection />
+      <Hero />
+      <Stats />
+      <WhoWeAre />
+      <Programs />
+      <Stories />
+      <Newsroom />
+      <Team />
+      <Partners />
       <GallerySection />
+      <Volunteer />
+      <ContactSection />
     </>
   );
 }

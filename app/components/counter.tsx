@@ -11,7 +11,7 @@ export default function Counter({
   prefix = "",
   suffix = "",
   decimals = 0,
-  duration = 1900,
+  duration = 1800,
   className = "",
 }: {
   value: number;
@@ -42,7 +42,7 @@ export default function Counter({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.35 }
     );
 
     observer.observe(el);
@@ -57,9 +57,7 @@ export default function Counter({
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
       setDisplay(value * easeOutExpo(progress));
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
+      if (progress < 1) frame = requestAnimationFrame(tick);
     };
 
     frame = requestAnimationFrame(tick);

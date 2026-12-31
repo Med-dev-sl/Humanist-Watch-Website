@@ -4,16 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Marquee from "@/app/components/marquee";
 
 const navLinks = [
-  { href: "/", label: "Home", full: "Home" },
-  { href: "/about", label: "About", full: "About Us" },
-  { href: "/programs", label: "Programs", full: "Programs & Projects" },
-  { href: "/blog", label: "News", full: "News & Blog" },
-  { href: "/events", label: "Events", full: "Events" },
-  { href: "/gallery", label: "Gallery", full: "Gallery" },
-  { href: "/careers", label: "Careers", full: "Careers" },
-  { href: "/contact", label: "Contact", full: "Contact Us" },
+  { href: "/", label: "Home", index: "01" },
+  { href: "/about", label: "About", index: "02" },
+  { href: "/programs", label: "Programs", index: "03" },
+  { href: "/blog", label: "News", index: "04" },
+  { href: "/events", label: "Events", index: "05" },
+  { href: "/gallery", label: "Gallery", index: "06" },
+  { href: "/careers", label: "Careers", index: "07" },
+  { href: "/contact", label: "Contact", index: "08" },
 ];
 
 const socials = [
@@ -23,13 +24,22 @@ const socials = [
   { label: "LinkedIn", href: "https://linkedin.com/company/huwasal", d: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" },
 ];
 
+const tickerPhrases = [
+  "Human Rights",
+  "Gender Equality",
+  "Child Protection",
+  "Climate Justice",
+  "Community Health",
+  "Good Governance",
+];
+
 export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -66,267 +76,226 @@ export default function Header() {
 
   return (
     <>
-      {/* Top utility bar */}
+      {/* Top ticker bar */}
       <div
-        className={`relative z-40 overflow-hidden bg-ink text-cream/70 transition-all duration-500 ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
+        className={`relative z-40 overflow-hidden border-b-2 border-acid bg-void text-acid transition-all duration-500 ${
+          scrolled ? "max-h-0 border-b-0 opacity-0" : "max-h-9 opacity-100"
         }`}
       >
-        <div className="mx-auto flex h-9 max-w-[90rem] items-center justify-between gap-4 px-4 text-[11px] font-medium tracking-wide sm:px-6">
-          <div className="flex items-center gap-4">
-            <a
-              href="mailto:info@huwasal.com"
-              className="flex items-center gap-1.5 transition-colors hover:text-gold"
-            >
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-              </svg>
-              <span className="hidden sm:inline">info@huwasal.com</span>
-            </a>
-            <span className="hidden h-3 w-px bg-cream/15 sm:block" />
-            <a
-              href="tel:+23276582937"
-              className="flex items-center gap-1.5 transition-colors hover:text-gold"
-            >
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-              </svg>
-              <span className="hidden sm:inline">+232 76 582 937</span>
-            </a>
-            <span className="hidden h-3 w-px bg-cream/15 md:block" />
-            <span className="hidden items-center gap-1.5 md:flex">
-              <svg className="h-3.5 w-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-              </svg>
-              29 Swaray Street, Kenema, Sierra Leone
-            </span>
-          </div>
-
-          <div className="hidden items-center gap-1 sm:flex">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="flex h-6 w-6 items-center justify-center rounded-full text-cream/60 transition-all duration-300 hover:bg-cream/10 hover:text-gold"
-              >
-                <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d={s.d} />
-                </svg>
-              </a>
+        <Marquee duration={34} pauseOnHover={false} className="py-2">
+          <div className="flex shrink-0 items-center">
+            <span className="kicker px-4 text-bone/70">29 Swaray Street, Kenema, Sierra Leone</span>
+            <span className="kicker px-4 text-acid">info@huwasal.com</span>
+            <span className="kicker px-4 text-bone/70">+232 76 582 937</span>
+            {tickerPhrases.map((phrase) => (
+              <span key={phrase} className="kicker flex items-center gap-4 px-4 text-acid">
+                <span className="inline-block h-1.5 w-1.5 rotate-45 bg-flare" />
+                {phrase}
+              </span>
             ))}
           </div>
-        </div>
+        </Marquee>
       </div>
 
-      {/* Sticky floating header */}
+      {/* Main bar */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-500 ${
-          scrolled ? "pt-2.5" : "pt-3 sm:pt-4"
+        className={`sticky top-0 z-[100] border-b-2 bg-void text-bone transition-all duration-300 ${
+          scrolled ? "border-acid shadow-[0_6px_0_0_rgba(217,255,67,0.18)]" : "border-bone/15"
         }`}
       >
-        <div className="mx-auto max-w-[90rem] px-3 sm:px-5">
-          <div
-            className={`flex items-center justify-between rounded-full pl-3 pr-2 transition-all duration-500 sm:pl-4 sm:pr-3 ${
-              scrolled
-                ? "h-16 border border-ink/10 bg-paper/85 shadow-card backdrop-blur-xl"
-                : "h-16 border border-transparent bg-paper/50 backdrop-blur-md sm:h-[4.5rem] sm:bg-transparent sm:backdrop-blur-none"
-            }`}
+        <div className="mx-auto flex h-[4.25rem] max-w-[100rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            className="group flex items-center gap-3"
+            aria-label="Humanist Watch Salone home"
           >
-            <Link href="/" className="group flex items-center gap-2.5 sm:gap-3" aria-label="Humanist Watch Salone home">
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-ink/10 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105">
-                <Image
-                  src="/Huwasal%20Logo.png"
-                  alt="Humanist Watch Salone logo"
-                  width={48}
-                  height={48}
-                  className="h-full w-full object-cover"
-                  priority
-                />
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border-2 border-void bg-acid transition-transform duration-300 group-hover:-rotate-6 sm:h-11 sm:w-11">
+              <Image
+                src="/Huwasal%20Logo.png"
+                alt="Humanist Watch Salone logo"
+                width={48}
+                height={48}
+                className="h-full w-full object-cover mix-blend-multiply"
+                priority
+              />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="display text-[1.35rem] tracking-[0.02em] text-bone transition-colors duration-300 group-hover:text-acid sm:text-[1.55rem]">
+                HUWASAL<span className="text-acid">.</span>
               </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-heading text-[17px] font-bold tracking-tight text-ink sm:text-[19px]">
-                  Humanist Watch <span className="italic text-gold">Salone</span>
-                </span>
-                <span className="mt-0.5 hidden text-[9px] font-bold uppercase tracking-[0.28em] text-ink/45 sm:block">
-                  Rights · Dignity · Development
-                </span>
-              </span>
-            </Link>
-
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-                {navLinks.map((link) => {
-                  const active = isActive(link.href);
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`group relative rounded-full px-3 py-2 text-[13px] font-semibold transition-all duration-300 xl:px-3.5 xl:text-sm ${
-                        active
-                          ? "bg-ink/[0.06] text-ink"
-                          : "text-ink/65 hover:bg-ink/[0.04] hover:text-ink"
-                      }`}
-                    >
-                      {link.label}
-                      <span
-                        className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold transition-all duration-300 ${
-                          active ? "scale-100 opacity-100" : "scale-0 opacity-0"
-                        }`}
-                      />
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <Link
-                href="/donate"
-                className="group relative hidden items-center gap-2 overflow-hidden rounded-full bg-ink px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-cream transition-transform duration-300 hover:-translate-y-0.5 md:inline-flex"
-              >
-                <span className="absolute inset-0 translate-y-full rounded-full bg-gold transition-transform duration-400 ease-out group-hover:translate-y-0" />
-                <svg
-                  className="relative z-10 h-4 w-4 text-gold transition-colors duration-300 group-hover:text-ink"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-                <span className="relative z-10 transition-colors duration-300 group-hover:text-ink">
-                  Donate
-                </span>
-              </Link>
-
-              <button
-                onClick={() => setMenuOpen(true)}
-                className="group flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white/70 text-ink transition-all duration-300 hover:border-ink/25 hover:bg-white lg:hidden"
-                aria-label="Open menu"
-                aria-expanded={menuOpen}
-              >
-                <span className="flex w-5 flex-col items-end gap-1.5">
-                  <span className="block h-0.5 w-5 rounded-full bg-current transition-all duration-300 group-hover:w-3.5" />
-                  <span className="block h-0.5 w-3.5 rounded-full bg-gold transition-all duration-300 group-hover:w-5" />
-                  <span className="block h-0.5 w-5 rounded-full bg-current" />
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile / tablet menu */}
-      <div
-        className={`fixed inset-0 z-[70] lg:hidden ${
-          menuOpen ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-        aria-hidden={!menuOpen}
-      >
-        <div
-          className={`absolute inset-0 bg-ink/50 backdrop-blur-sm transition-opacity duration-500 ${
-            menuOpen ? "opacity-100" : "opacity-0"
-          }`}
-          onClick={() => setMenuOpen(false)}
-        />
-        <div
-          className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto bg-ink text-cream shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            menuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-        >
-          <div className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
-          <div className="pointer-events-none absolute -left-24 bottom-10 h-72 w-72 rounded-full bg-sage/25 blur-3xl" />
-
-          <div className="relative flex items-center justify-between px-6 pb-5 pt-6">
-            <span className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white">
-                <Image
-                  src="/Huwasal%20Logo.png"
-                  alt=""
-                  width={44}
-                  height={44}
-                  className="h-full w-full object-cover"
-                />
-              </span>
-              <span className="font-heading text-lg font-bold text-cream">
-                Humanist Watch <span className="italic text-gold">Salone</span>
+              <span className="mt-1 hidden font-mono text-[8.5px] font-bold uppercase tracking-[0.22em] text-bone/45 sm:block">
+                Humanist Watch Salone
               </span>
             </span>
-            <button
-              onClick={() => setMenuOpen(false)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream transition-all duration-300 hover:rotate-90 hover:border-gold hover:text-gold"
-              aria-label="Close menu"
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
+          </Link>
 
-          <nav className="relative flex-1 px-6 py-4" aria-label="Mobile">
-            {navLinks.map((link, i) => {
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+            {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="group flex items-baseline gap-4 border-b border-cream/10 py-3.5"
-                  style={
-                    menuOpen
-                      ? {
-                          animation: `fade-up 0.5s cubic-bezier(0.22,1,0.36,1) ${0.08 + i * 0.05}s both`,
-                        }
-                      : { opacity: 0 }
-                  }
+                  aria-current={active ? "page" : undefined}
+                  className={`group relative px-3 py-2 font-grotesk text-[12px] font-bold uppercase tracking-[0.1em] transition-colors duration-200 xl:px-3.5 ${
+                    active ? "text-acid" : "text-bone/65 hover:text-bone"
+                  }`}
                 >
-                  <span className="w-6 text-[11px] font-bold tracking-widest text-gold/80">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  {link.label}
                   <span
-                    className={`font-heading text-2xl font-semibold transition-all duration-300 group-hover:translate-x-1.5 sm:text-3xl ${
-                      active ? "text-gold" : "text-cream group-hover:text-gold"
+                    className={`absolute inset-x-2 -bottom-[3px] h-[3px] origin-left bg-acid transition-transform duration-300 ${
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     }`}
-                  >
-                    {link.full}
-                  </span>
-                  <svg
-                    className="ml-auto h-4 w-4 -translate-x-2 text-gold opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
+                  />
                 </Link>
               );
             })}
           </nav>
 
-          <div className="relative space-y-4 px-6 pb-8 pt-4">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/donate"
+              className="group relative hidden items-center gap-2 border-2 border-void bg-acid px-5 py-2.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.14em] text-void shadow-[4px_4px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#ff5b2e] md:inline-flex"
+            >
+              Donate
+              <span className="flex h-5 w-5 items-center justify-center border-2 border-void bg-void text-acid transition-transform duration-300 group-hover:rotate-45">
+                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+            </Link>
+
+            <button
+              onClick={() => setMenuOpen(true)}
+              className="group flex h-11 w-11 items-center justify-center border-2 border-bone/30 text-bone transition-colors duration-200 hover:border-acid hover:bg-acid hover:text-void lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+            >
+              <span className="flex w-5 flex-col items-end gap-1.5">
+                <span className="block h-[2px] w-5 bg-current transition-all duration-300 group-hover:w-3" />
+                <span className="block h-[2px] w-3.5 bg-current transition-all duration-300 group-hover:w-5" />
+                <span className="block h-[2px] w-5 bg-current" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Full-screen mobile menu */}
+      <div
+        className={`fixed inset-0 z-[130] lg:hidden ${
+          menuOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        aria-hidden={!menuOpen}
+      >
+        <div
+          className={`absolute inset-0 bg-void transition-opacity duration-400 ${
+            menuOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setMenuOpen(false)}
+        />
+        <div
+          className={`absolute inset-0 flex flex-col overflow-y-auto bg-void text-bone transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+            menuOpen ? "translate-y-0" : "-translate-y-full"
+          }`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
+          <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60" />
+          <div className="pointer-events-none absolute -right-24 top-1/4 h-72 w-72 rounded-full bg-flare/25 blur-3xl" />
+          <div className="pointer-events-none absolute -left-24 bottom-10 h-72 w-72 rounded-full bg-acid/10 blur-3xl" />
+
+          <div className="relative flex items-center justify-between border-b-2 border-bone/10 px-5 py-4">
+            <span className="display text-2xl text-bone">
+              HUWASAL<span className="text-acid">.</span>
+            </span>
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="flex h-11 w-11 items-center justify-center border-2 border-acid bg-acid text-void transition-transform duration-300 hover:rotate-90"
+              aria-label="Close menu"
+            >
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <nav className="relative flex-1 px-5 py-6" aria-label="Mobile">
+            <ul className="flex flex-col">
+              {navLinks.map((link, i) => {
+                const active = isActive(link.href);
+                return (
+                  <li key={link.href} className="border-b border-bone/10">
+                    <Link
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      style={{
+                        transitionDelay: menuOpen ? `${120 + i * 45}ms` : "0ms",
+                      }}
+                      className={`group flex items-baseline gap-4 py-3 transition-all duration-500 ${
+                        menuOpen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+                      }`}
+                    >
+                      <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-acid">
+                        {link.index}
+                      </span>
+                      <span
+                        className={`display text-[2.4rem] leading-[0.95] transition-colors duration-200 sm:text-5xl ${
+                          active ? "text-acid" : "text-bone group-hover:text-acid"
+                        }`}
+                      >
+                        {link.label}
+                      </span>
+                      <span className="ml-auto flex h-8 w-8 -translate-x-2 items-center justify-center border-2 border-bone/20 text-bone/50 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:border-acid group-hover:bg-acid group-hover:text-void group-hover:opacity-100">
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7m0 0H8m9 0v9" />
+                        </svg>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
             <Link
               href="/donate"
               onClick={() => setMenuOpen(false)}
-              className="group flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:bg-gold-light"
+              className="mt-7 flex items-center justify-center gap-3 border-2 border-void bg-acid px-6 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.18em] text-void shadow-[6px_6px_0_0_#ff5b2e]"
             >
-              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
               Support our work
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
             </Link>
-            <div className="flex flex-col gap-1.5 text-sm text-cream/55">
-              <a href="mailto:info@huwasal.com" className="transition-colors hover:text-gold">
+          </nav>
+
+          <div className="relative border-t-2 border-bone/10 px-5 py-5">
+            <div className="kicker mb-3 text-bone/40">Reach us</div>
+            <div className="flex flex-col gap-1 font-grotesk text-sm text-bone/80">
+              <a href="mailto:info@huwasal.com" className="transition-colors hover:text-acid">
                 info@huwasal.com
               </a>
-              <a href="tel:+23276582937" className="transition-colors hover:text-gold">
+              <a href="tel:+23276582937" className="transition-colors hover:text-acid">
                 +232 76 582 937
               </a>
-              <span>29 Swaray Street, Kenema, Sierra Leone</span>
+              <span className="text-bone/50">29 Swaray Street, Kenema</span>
+            </div>
+            <div className="mt-4 flex items-center gap-2">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="flex h-9 w-9 items-center justify-center border-2 border-bone/20 text-bone/70 transition-all duration-200 hover:border-acid hover:bg-acid hover:text-void"
+                >
+                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={s.d} />
+                  </svg>
+                </a>
+              ))}
             </div>
           </div>
         </div>

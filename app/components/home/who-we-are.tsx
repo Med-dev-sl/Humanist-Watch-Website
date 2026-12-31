@@ -38,7 +38,10 @@ function extractStatement(text: string | null, heading: string, fallback: string
     .map((l) => l.trim())
     .filter(Boolean);
   const filtered = lines.filter(
-    (l) => !l.toLowerCase().startsWith(heading.toLowerCase()) && l.toLowerCase() !== "our mission" && l.toLowerCase() !== "our vision"
+    (l) =>
+      !l.toLowerCase().startsWith(heading.toLowerCase()) &&
+      l.toLowerCase() !== "our mission" &&
+      l.toLowerCase() !== "our vision"
   );
   const joined = filtered.join(" ").replace(/\s+/g, " ").trim();
   if (!joined) return fallback;
@@ -67,50 +70,45 @@ export default function WhoWeAre() {
   const statement = tab === "mission" ? mission : vision;
 
   return (
-    <section className="relative overflow-hidden bg-paper py-20 sm:py-24 lg:py-32">
-      <div className="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-gold/[0.09] blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-sage/[0.12] blur-3xl" />
+    <section className="relative overflow-hidden border-b-2 border-void bg-bone text-void">
+      <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-50" />
 
-      <div className="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12 xl:gap-20">
+      {/* Giant background word */}
+      <div
+        className="pointer-events-none absolute -right-6 top-6 select-none font-display text-[clamp(6rem,17vw,15rem)] uppercase leading-none text-stroke-void-soft"
+        aria-hidden="true"
+      >
+        WHO.
+      </div>
+
+      <div className="relative mx-auto max-w-[100rem] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
+        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10 xl:gap-16">
           {/* Copy */}
-          <div className="lg:col-span-6">
+          <div className="order-2 lg:order-1 lg:col-span-7">
             <Reveal>
-              <SectionLabel>Who we are</SectionLabel>
+              <SectionLabel tone="light">03 / Who we are</SectionLabel>
             </Reveal>
 
-            <Reveal delay={80}>
-              <h2 className="mt-6 text-balance font-heading text-[clamp(2.4rem,4.6vw,4rem)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">
+            <Reveal delay={70}>
+              <h2 className="mt-6 text-balance font-display text-[clamp(2.8rem,5.6vw,5.4rem)] uppercase leading-[0.86] tracking-[0.005em]">
                 A movement rooted in{" "}
-                <span className="relative inline-block italic text-coral">
-                  community.
-                  <svg
-                    className="absolute -bottom-2 left-0 h-3 w-full text-gold"
-                    viewBox="0 0 200 12"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2 8.5C38 2.5 78 2 112 6.5c28 3.7 56 3 86-2.5"
-                      stroke="currentColor"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                <span className="relative inline-block">
+                  <span className="absolute inset-x-[-0.06em] bottom-[0.06em] top-[0.14em] -z-0 -rotate-1 bg-acid" />
+                  <span className="relative z-10">community.</span>
                 </span>
               </h2>
             </Reveal>
 
-            <Reveal delay={140}>
-              <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-soft/80 sm:text-[17px]">
+            <Reveal delay={130}>
+              <p className="mt-8 max-w-2xl font-grotesk text-base leading-relaxed text-void/70 sm:text-[17px]">
                 {brief}
               </p>
             </Reveal>
 
-            <Reveal delay={200}>
-              <div className="mt-9 rounded-3xl border border-ink/10 bg-white/70 p-5 shadow-sm backdrop-blur sm:p-6">
-                <div className="flex flex-wrap items-center gap-2">
+            {/* Mission / Vision switcher */}
+            <Reveal delay={190}>
+              <div className="mt-10 border-2 border-void bg-white shadow-brutal">
+                <div className="flex border-b-2 border-void">
                   {tabs.map((t) => {
                     const active = tab === t;
                     return (
@@ -118,25 +116,40 @@ export default function WhoWeAre() {
                         key={t}
                         onClick={() => setTab(t)}
                         aria-pressed={active}
-                        className={`relative rounded-full px-5 py-2 text-[11px] font-bold uppercase tracking-[0.18em] transition-all duration-300 ${
+                        className={`relative flex flex-1 items-center justify-center gap-2.5 px-4 py-4 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-300 sm:text-xs ${
                           active
-                            ? "bg-ink text-cream shadow-sm"
-                            : "text-ink/50 hover:bg-ink/5 hover:text-ink"
+                            ? "bg-void text-acid"
+                            : "bg-bone text-void/55 hover:bg-acid/40 hover:text-void"
                         }`}
                       >
-                        {active && (
-                          <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-gold align-middle" />
-                        )}
+                        <span
+                          className={`inline-block h-2 w-2 transition-colors ${
+                            active ? "bg-flare" : "bg-void/25"
+                          }`}
+                        />
                         Our {t}
+                        {t === "mission" && (
+                          <span className="ml-1 hidden font-mono text-[9px] text-current/50 sm:inline">
+                            [M]
+                          </span>
+                        )}
+                        {t === "vision" && (
+                          <span className="ml-1 hidden font-mono text-[9px] text-current/50 sm:inline">
+                            [V]
+                          </span>
+                        )}
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="mt-4 min-h-[7.5rem] sm:min-h-[6.5rem]">
+                <div className="relative min-h-[9.5rem] p-6 sm:p-8">
+                  <span className="pointer-events-none absolute right-4 top-3 select-none font-display text-5xl leading-none text-acid">
+                    &ldquo;
+                  </span>
                   <p
                     key={tab}
-                    className="animate-panel-in text-[15px] leading-relaxed text-ink-soft/85"
+                    className="animate-panel-in max-w-2xl font-grotesk text-[15px] leading-relaxed text-void/80 sm:text-base"
                   >
                     {statement}
                   </p>
@@ -144,87 +157,78 @@ export default function WhoWeAre() {
               </div>
             </Reveal>
 
-            <Reveal delay={260}>
-              <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
+            <Reveal delay={250}>
+              <div className="mt-9 flex flex-wrap items-center gap-5">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary"
+                  className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-acid shadow-[6px_6px_0_0_#d9ff43] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#d9ff43]"
                 >
                   Our full story
-                  <svg className="h-4 w-4 text-gold transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                  <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
                 </Link>
                 <Link
                   href="/contact"
-                  className="link-sweep inline-flex items-center gap-2 px-2 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink/70 transition-colors hover:text-ink"
+                  className="group inline-flex items-center gap-2 border-b-2 border-void pb-1 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-void transition-colors hover:border-flare hover:text-flare"
                 >
                   Get in touch
+                  <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7m0 0H8m9 0v9" />
+                  </svg>
                 </Link>
               </div>
             </Reveal>
           </div>
 
-          {/* Visual */}
-          <div className="lg:col-span-6">
-            <Reveal direction="left" delay={120}>
-              <div className="relative mx-auto w-full max-w-[34rem]">
-                <div className="pointer-events-none absolute -right-6 -top-8 h-36 w-36 rounded-full border border-dashed border-ink/20 sm:h-44 sm:w-44" />
-                <div className="pointer-events-none absolute -bottom-6 -left-6 h-24 w-24 rounded-3xl bg-gold/80 sm:h-32 sm:w-32" />
+          {/* Collage */}
+          <div className="order-1 lg:order-2 lg:col-span-5">
+            <Reveal direction="left" delay={100}>
+              <div className="relative mx-auto w-full max-w-[28rem] pb-10 pl-4 pr-4 sm:pl-8">
+                {/* Acid block behind */}
+                <div className="absolute -left-1 top-8 h-[72%] w-[74%] border-2 border-void bg-acid sm:left-2" />
+                <div className="absolute -right-1 bottom-6 h-28 w-28 rotate-6 border-2 border-void bg-flare sm:right-0 sm:h-36 sm:w-36" />
 
-                <div className="group relative overflow-hidden rounded-[2.5rem] border border-ink/10 bg-gradient-to-br from-sage-light via-paper to-gold/30 p-6 shadow-soft sm:p-9">
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-gold/25 blur-2xl" />
-                  <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ink/60 backdrop-blur">
-                    <span className="h-1.5 w-1.5 rounded-full bg-sage" />
-                    People at the centre
+                {/* Main illustration card */}
+                <div className="relative rotate-[-2deg] border-2 border-void bg-white p-2.5 shadow-brutal transition-transform duration-500 hover:rotate-0 sm:p-3">
+                  <div className="flex items-center justify-between border-b-2 border-void px-1 pb-2.5">
+                    <span className="kicker text-void">People at the centre</span>
+                    <span className="flex gap-1">
+                      <span className="h-2 w-2 bg-void" />
+                      <span className="h-2 w-2 bg-acid" />
+                      <span className="h-2 w-2 bg-flare" />
+                    </span>
                   </div>
-
-                  <div className="relative mt-10 mx-auto w-full">
+                  <div className="relative mt-2.5 overflow-hidden bg-gradient-to-br from-acid/50 via-bone to-flare/20 p-4 sm:p-6">
                     <Image
                       src="/volunteer.png"
                       alt="Illustration of six community volunteers celebrating together"
                       width={612}
                       height={345}
-                      sizes="(max-width: 1024px) 90vw, 34rem"
-                      className="h-auto w-full drop-shadow-sm transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      sizes="(max-width: 1024px) 90vw, 30rem"
+                      className="h-auto w-full transition-transform duration-700 ease-out hover:scale-[1.04]"
                     />
                   </div>
-
-                  <div className="relative mt-4 flex items-center justify-between gap-4 border-t border-ink/10 pt-5">
-                    <p className="max-w-[16rem] font-heading text-lg font-semibold leading-snug text-ink sm:text-xl">
-                      Every helping hand uplifts a community.
+                  <div className="mt-2.5 flex items-center justify-between gap-3 border-t-2 border-void bg-void px-3 py-2.5 text-bone">
+                    <p className="font-grotesk text-xs font-bold uppercase tracking-[0.1em]">
+                      Every hand uplifts a community.
                     </p>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-gold transition-transform duration-500 group-hover:rotate-[-45deg]">
-                      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                      </svg>
-                    </span>
+                    <span className="font-display text-2xl leading-none text-acid">06</span>
                   </div>
                 </div>
 
-                {/* Since 2003 card */}
-                <div className="absolute -bottom-7 -left-2 z-10 w-40 rounded-2xl border border-ink/10 bg-paper p-4 shadow-card sm:-left-8 sm:w-44 sm:p-5">
-                  <p className="font-heading text-4xl font-bold leading-none text-ink sm:text-[2.75rem]">
-                    2003
-                  </p>
-                  <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-ink/50">
-                    Founded in Kenema, Sierra Leone
-                  </p>
+                {/* Since 2003 sticker card */}
+                <div className="absolute -bottom-1 -left-1 z-10 w-40 rotate-[-4deg] border-2 border-void bg-acid p-4 text-void shadow-brutal-sm sm:-left-4 sm:w-44 sm:p-5">
+                  <p className="font-display text-5xl leading-[0.82]">2003</p>
+                  <p className="kicker mt-2 text-void/70">Founded in Kenema, Sierra Leone</p>
                 </div>
 
                 {/* Advisory card */}
-                <div className="absolute -right-3 -top-5 z-10 hidden animate-float-soft items-center gap-3 rounded-2xl border border-ink/10 bg-ink px-4 py-3 text-cream shadow-card sm:flex">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-ink">
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </span>
-                  <span>
-                    <span className="block text-xs font-bold">7-member advisory board</span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-cream/50">
-                      Locally governed
-                    </span>
-                  </span>
+                <div className="absolute -right-3 top-2 z-10 hidden rotate-[4deg] border-2 border-void bg-void px-4 py-3 text-bone shadow-brutal-acid sm:block">
+                  <p className="kicker text-acid">Locally governed</p>
+                  <p className="mt-1 font-grotesk text-xs font-bold">
+                    7-member advisory board
+                  </p>
                 </div>
               </div>
             </Reveal>
