@@ -255,8 +255,8 @@ export default function Hero() {
                     <span className="kicker text-void">kenema_2003.jpg</span>
                     <span className="flex gap-1">
                       <span className="h-2 w-2 bg-flare" />
-                      <span className="h-2 w-2 bg-acid" />
-                      <span className="h-2 w-2 bg-void" />
+                      <span className="h-2 w-2 bg-cobalt" />
+                      <span className="h-2 w-2 bg-void/25" />
                     </span>
                   </div>
                   <div className="relative mt-2 aspect-[4/5] overflow-hidden bg-carbon">

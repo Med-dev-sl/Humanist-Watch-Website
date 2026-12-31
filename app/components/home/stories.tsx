@@ -282,7 +282,7 @@ export default function Stories() {
                 )}
               </div>
               {selected.description && (
-                <p className="mt-3 font-grotesk text-sm font-bold leading-relaxed text-flare">
+                <p className="mt-3 font-grotesk text-sm font-bold leading-relaxed text-cobalt">
                   {selected.description}
                 </p>
               )}

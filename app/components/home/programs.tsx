@@ -72,7 +72,7 @@ const FALLBACK_PROGRAMS: Program[] = [
 const accents = [
   { block: "bg-acid", ink: "text-void", ring: "border-acid", label: "text-acid", glow: "from-acid/30" },
   { block: "bg-flare", ink: "text-void", ring: "border-flare", label: "text-flare", glow: "from-flare/30" },
-  { block: "bg-cobalt", ink: "text-bone", ring: "border-cobalt", label: "text-cobalt", glow: "from-cobalt/40" },
+  { block: "bg-cobalt", ink: "text-bone", ring: "border-flare", label: "text-flare", glow: "from-flare/40" },
   { block: "bg-bone", ink: "text-void", ring: "border-bone", label: "text-bone", glow: "from-bone/20" },
   { block: "bg-acid", ink: "text-void", ring: "border-acid", label: "text-acid", glow: "from-acid/30" },
 ];
@@ -283,7 +283,7 @@ export default function Programs() {
             <Reveal direction="left" delay={90}>
               <div
                 key={active.id}
-                className="animate-panel-in relative border-2 border-bone/20 bg-void shadow-[10px_10px_0_0_rgba(217,255,67,0.85)]"
+                className="animate-panel-in relative border-2 border-bone/20 bg-void shadow-[10px_10px_0_0_rgba(255,255,255,0.85)]"
               >
                 {/* Window chrome */}
                 <div className="flex items-center justify-between border-b-2 border-bone/20 px-4 py-3">

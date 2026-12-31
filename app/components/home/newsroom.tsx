@@ -285,7 +285,7 @@ export default function Newsroom() {
               <Reveal>
                 <Link
                   href={featured.href}
-                  className="group flex h-full flex-col border-2 border-void bg-void p-2.5 text-bone shadow-brutal-acid transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_0_#ffffff]"
+                  className="group flex h-full flex-col border-2 border-void bg-void p-2.5 text-bone shadow-brutal-flare transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_0_#ffffff]"
                 >
                   <div className="relative h-60 w-full overflow-hidden border-2 border-void bg-carbon sm:h-72 lg:h-80">
                     {featured.image ? (
@@ -382,7 +382,7 @@ export default function Newsroom() {
                       <span className="flex w-11 shrink-0 flex-col items-center text-center sm:w-12">
                         {dp ? (
                           <>
-                            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-flare">
+                            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-cobalt">
                               {dp.month}
                             </span>
                             <span className="font-display text-3xl leading-none text-void">
@@ -396,7 +396,7 @@ export default function Newsroom() {
                         )}
                       </span>
 
-                      <span className="hidden h-14 w-14 shrink-0 overflow-hidden border-2 border-void bg-acid sm:block">
+                      <span className="hidden h-14 w-14 shrink-0 overflow-hidden border-2 border-void bg-flare sm:block">
                         {item.image ? (
                           <Image
                             src={item.image}
@@ -416,7 +416,7 @@ export default function Newsroom() {
                         <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-void/40">
                           {item.meta}
                         </span>
-                        <span className="mt-1 block font-grotesk text-base font-bold leading-snug text-void transition-all duration-300 group-hover:translate-x-1 group-hover:text-flare sm:text-[17px]">
+                        <span className="mt-1 block font-grotesk text-base font-bold leading-snug text-void transition-all duration-300 group-hover:translate-x-1 group-hover:text-cobalt sm:text-[17px]">
                           {item.title}
                         </span>
                       </span>

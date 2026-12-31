@@ -5,7 +5,7 @@ import Reveal from "@/app/components/reveal";
 import SectionLabel from "@/app/components/section-label";
 
 const inputClass =
-  "w-full border-2 border-void bg-bone px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:bg-white focus:shadow-[4px_4px_0_0_#ffffff]";
+  "w-full border-2 border-void bg-bone px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:bg-white focus:shadow-[4px_4px_0_0_#3d84f7]";
 
 const contactInfo = [
   {
@@ -112,7 +112,7 @@ export default function ContactSection() {
                 Let&apos;s start a
                 <br />
                 <span className="relative inline-block">
-                  <span className="absolute inset-x-[-0.05em] bottom-[0.04em] top-[0.12em] -z-0 rotate-[-1.2deg] bg-acid" />
+                  <span className="absolute inset-x-[-0.05em] bottom-[0.04em] top-[0.12em] -z-0 rotate-[-1.2deg] bg-flare" />
                   <span className="relative z-10">conversation.</span>
                 </span>
               </h2>
@@ -233,7 +233,7 @@ export default function ContactSection() {
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="contact-name" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-void/55">
-                        Name <span className="text-flare">*</span>
+                        Name <span className="text-cobalt">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -248,7 +248,7 @@ export default function ContactSection() {
                     </div>
                     <div>
                       <label htmlFor="contact-email" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-void/55">
-                        Email <span className="text-flare">*</span>
+                        Email <span className="text-cobalt">*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -291,7 +291,7 @@ export default function ContactSection() {
                     </div>
                     <div className="sm:col-span-2">
                       <label htmlFor="contact-message" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-void/55">
-                        Message <span className="text-flare">*</span>
+                        Message <span className="text-cobalt">*</span>
                       </label>
                       <textarea
                         id="contact-message"
@@ -319,7 +319,7 @@ export default function ContactSection() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid shadow-[5px_5px_0_0_#ffffff] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#ffffff] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid shadow-[5px_5px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#3d84f7] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {saving ? (
                         <>

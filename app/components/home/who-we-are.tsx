@@ -93,7 +93,7 @@ export default function WhoWeAre() {
               <h2 className="mt-6 text-balance font-display text-[clamp(2.8rem,5.6vw,5.4rem)] uppercase leading-[0.86] tracking-[0.005em]">
                 A movement rooted in{" "}
                 <span className="relative inline-block">
-                  <span className="absolute inset-x-[-0.06em] bottom-[0.06em] top-[0.14em] -z-0 -rotate-1 bg-acid" />
+                  <span className="absolute inset-x-[-0.06em] bottom-[0.06em] top-[0.14em] -z-0 -rotate-1 bg-flare" />
                   <span className="relative z-10">community.</span>
                 </span>
               </h2>
@@ -119,7 +119,7 @@ export default function WhoWeAre() {
                         className={`relative flex flex-1 items-center justify-center gap-2.5 px-4 py-4 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-300 sm:text-xs ${
                           active
                             ? "bg-void text-acid"
-                            : "bg-bone text-void/55 hover:bg-acid/40 hover:text-void"
+                            : "bg-bone text-void/55 hover:bg-flare/15 hover:text-void"
                         }`}
                       >
                         <span
@@ -144,7 +144,7 @@ export default function WhoWeAre() {
                 </div>
 
                 <div className="relative min-h-[9.5rem] p-6 sm:p-8">
-                  <span className="pointer-events-none absolute right-4 top-3 select-none font-display text-5xl leading-none text-acid">
+                  <span className="pointer-events-none absolute right-4 top-3 select-none font-display text-5xl leading-none text-flare">
                     &ldquo;
                   </span>
                   <p
@@ -161,7 +161,7 @@ export default function WhoWeAre() {
               <div className="mt-9 flex flex-wrap items-center gap-5">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-acid shadow-[6px_6px_0_0_#ffffff] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#ffffff]"
+                  className="group inline-flex items-center gap-3 border-2 border-void bg-void px-7 py-4 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-acid shadow-[6px_6px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#3d84f7]"
                 >
                   Our full story
                   <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
@@ -170,7 +170,7 @@ export default function WhoWeAre() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2 border-b-2 border-void pb-1 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-void transition-colors hover:border-flare hover:text-flare"
+                  className="group inline-flex items-center gap-2 border-b-2 border-void pb-1 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-void transition-colors hover:border-cobalt hover:text-cobalt"
                 >
                   Get in touch
                   <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
@@ -186,8 +186,8 @@ export default function WhoWeAre() {
             <Reveal direction="left" delay={100}>
               <div className="relative mx-auto w-full max-w-[28rem] pb-10 pl-4 pr-4 sm:pl-8">
                 {/* Acid block behind */}
-                <div className="absolute -left-1 top-8 h-[72%] w-[74%] border-2 border-void bg-acid sm:left-2" />
-                <div className="absolute -right-1 bottom-6 h-28 w-28 rotate-6 border-2 border-void bg-flare sm:right-0 sm:h-36 sm:w-36" />
+                <div className="absolute -left-1 top-8 h-[72%] w-[74%] border-2 border-void bg-flare sm:left-2" />
+                <div className="absolute -right-1 bottom-6 h-28 w-28 rotate-6 border-2 border-void bg-void sm:right-0 sm:h-36 sm:w-36" />
 
                 {/* Main illustration card */}
                 <div className="relative rotate-[-2deg] border-2 border-void bg-white p-2.5 shadow-brutal transition-transform duration-500 hover:rotate-0 sm:p-3">
@@ -195,8 +195,8 @@ export default function WhoWeAre() {
                     <span className="kicker text-void">People at the centre</span>
                     <span className="flex gap-1">
                       <span className="h-2 w-2 bg-void" />
-                      <span className="h-2 w-2 bg-acid" />
                       <span className="h-2 w-2 bg-flare" />
+                      <span className="h-2 w-2 bg-void/25" />
                     </span>
                   </div>
                   <div className="relative mt-2.5 overflow-hidden bg-gradient-to-br from-acid/50 via-bone to-flare/20 p-4 sm:p-6">
@@ -218,13 +218,13 @@ export default function WhoWeAre() {
                 </div>
 
                 {/* Since 2003 sticker card */}
-                <div className="absolute -bottom-1 -left-1 z-10 w-40 rotate-[-4deg] border-2 border-void bg-acid p-4 text-void shadow-brutal-sm sm:-left-4 sm:w-44 sm:p-5">
+                <div className="absolute -bottom-1 -left-1 z-10 w-40 rotate-[-4deg] border-2 border-void bg-flare p-4 text-void shadow-brutal-sm sm:-left-4 sm:w-44 sm:p-5">
                   <p className="font-display text-5xl leading-[0.82]">2003</p>
-                  <p className="kicker mt-2 text-void/70">Founded in Kenema, Sierra Leone</p>
+                  <p className="kicker mt-2 text-void/80">Founded in Kenema, Sierra Leone</p>
                 </div>
 
                 {/* Advisory card */}
-                <div className="absolute -right-3 top-2 z-10 hidden rotate-[4deg] border-2 border-void bg-void px-4 py-3 text-bone shadow-brutal-acid sm:block">
+                <div className="absolute -right-3 top-2 z-10 hidden rotate-[4deg] border-2 border-void bg-void px-4 py-3 text-bone shadow-brutal-flare sm:block">
                   <p className="kicker text-acid">Locally governed</p>
                   <p className="mt-1 font-grotesk text-xs font-bold">
                     7-member advisory board

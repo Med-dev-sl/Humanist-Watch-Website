@@ -13,7 +13,7 @@ const perks = [
 ];
 
 const inputClass =
-  "w-full border-2 border-void bg-white px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:shadow-[4px_4px_0_0_#ffffff]";
+  "w-full border-2 border-void bg-white px-4 py-3 font-grotesk text-sm text-void outline-none transition-all duration-200 placeholder:text-void/35 focus:shadow-[4px_4px_0_0_#3d84f7]";
 
 function Star({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -290,7 +290,7 @@ export default function Volunteer() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="vol-name" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-void/55">
-                      Name <span className="text-flare">*</span>
+                      Name <span className="text-cobalt">*</span>
                     </label>
                     <input
                       id="vol-name"
@@ -306,7 +306,7 @@ export default function Volunteer() {
                   </div>
                   <div>
                     <label htmlFor="vol-email" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-void/55">
-                      Email <span className="text-flare">*</span>
+                      Email <span className="text-cobalt">*</span>
                     </label>
                     <input
                       id="vol-email"

@@ -100,7 +100,7 @@ export default function Header() {
       {/* Main bar */}
       <header
         className={`sticky top-0 z-[100] border-b-2 bg-void text-bone transition-all duration-300 ${
-          scrolled ? "border-acid shadow-[0_6px_0_0_rgba(217,255,67,0.18)]" : "border-bone/15"
+          scrolled ? "border-acid shadow-[0_6px_0_0_rgba(61,132,247,0.5)]" : "border-bone/15"
         }`}
       >
         <div className="mx-auto flex h-[4.25rem] max-w-[100rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
