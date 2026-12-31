@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import SlideIn from "@/app/components/slide-in";
-import TiltCard from "@/app/components/tilt-card";
+import PageHero, { EmptyState, NeoSpinner } from "@/app/components/page-hero";
+import Reveal from "@/app/components/reveal";
+import SectionLabel from "@/app/components/section-label";
 
 type TeamMember = {
   id: string;
@@ -14,6 +15,22 @@ type TeamMember = {
   image: string | null;
   email: string | null;
 };
+
+const tones = [
+  { bg: "bg-acid", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#ffffff]" },
+  { bg: "bg-flare", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#3d84f7]" },
+  { bg: "bg-cobalt", ink: "text-bone", shadow: "hover:shadow-[10px_10px_0_0_#1d4ed8]" },
+  { bg: "bg-bone", ink: "text-void", shadow: "hover:shadow-[10px_10px_0_0_#f4f7fb]" },
+];
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .filter((part) => !part.endsWith("."))
+    .slice(0, 2)
+    .map((part) => part.charAt(0))
+    .join("");
+}
 
 export default function TeamPage() {
   const [members, setMembers] = useState<TeamMember[]>([]);
@@ -27,90 +44,117 @@ export default function TeamPage() {
   }, []);
 
   return (
-    <div className="bg-white">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-primary pt-20 sm:pt-24">
-        <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/[0.03] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-white/[0.05] blur-3xl" />
+    <div className="bg-bone text-void">
+      <PageHero
+        index="07"
+        label="Our people"
+        meta="Kenema · Sierra Leone"
+        title={
+          <>
+            Meet the
+            <br />
+            <span className="text-flare">team.</span>
+          </>
+        }
+        description="Dedicated individuals working together to empower communities and drive positive change across Sierra Leone."
+      />
 
-        <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-12 text-center sm:px-6 sm:pb-28 sm:pt-16">
-          <span className="animate-fade-in mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/80">
-            Our People
-          </span>
-          <h1 className="animate-slide-up mb-4 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Meet Our Team
-          </h1>
-          <p className="animate-slide-up mx-auto max-w-2xl text-base text-white/70 sm:text-lg" style={{ animationDelay: "0.1s" }}>
-            Dedicated individuals working together to empower communities and drive positive change across Sierra Leone.
-          </p>
-        </div>
-      </section>
+      <section className="relative overflow-hidden border-b-2 border-void bg-carbon py-16 text-bone sm:py-20 lg:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60" />
+        <div className="pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-flare/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-cobalt/25 blur-3xl" />
 
-      {/* Team Grid */}
-      <SlideIn>
-        <section className="py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            {loading ? (
-              <div className="flex items-center justify-center py-20">
-                <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
-              </div>
-            ) : members.length === 0 ? (
-              <div className="py-20 text-center">
-                <p className="text-zinc-400">No team members published yet.</p>
-              </div>
-            ) : (
-              <div className="flex flex-col items-stretch gap-6 sm:gap-8 md:grid md:grid-cols-2 lg:grid-cols-3">
-                {members.map((member, i) => (
-                  <TiltCard key={member.id}>
+        <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b-2 border-bone/15 pb-4">
+            <Reveal>
+              <SectionLabel tone="dark">The people behind the progress</SectionLabel>
+            </Reveal>
+            <span className="kicker text-bone/40">
+              {loading ? "Loading team…" : `${String(members.length).padStart(2, "0")} team member${members.length === 1 ? "" : "s"}`}
+            </span>
+          </div>
+
+          {loading ? (
+            <div className="flex items-center justify-center py-24">
+              <NeoSpinner />
+            </div>
+          ) : members.length === 0 ? (
+            <EmptyState
+              title="No team members yet."
+              description="Our team profiles are being updated. Check back soon to meet the people behind the work."
+            />
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+              {members.map((member, i) => {
+                const tone = tones[i % tones.length];
+                return (
+                  <Reveal key={member.id} delay={i * 70} direction="up" className="h-full">
                     <Link
                       href={`/team/${member.id}`}
-                      className="group block w-full border border-primary/10 bg-white shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
-                      style={{ animation: `slide-up 0.5s ease-out ${i * 0.08}s both` }}
+                      className={`group flex h-full flex-col border-2 border-bone/20 bg-void p-2.5 transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-acid ${tone.shadow}`}
                     >
-                      {member.image ? (
-                        <div className="relative h-56 w-full overflow-hidden">
+                      <div className={`relative aspect-[4/5] w-full overflow-hidden border-2 border-void ${tone.bg} ${tone.ink}`}>
+                        {member.image ? (
                           <Image
                             src={member.image}
                             alt={member.name}
                             fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                           />
-                        </div>
-                      ) : (
-                        <div className="flex h-56 w-full items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
-                          <svg className="h-16 w-16 text-primary/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        ) : (
+                          <>
+                            <div className="absolute inset-0 bg-grid-light opacity-40 mix-blend-overlay" />
+                            <span className="absolute inset-0 flex items-center justify-center font-display text-7xl leading-none tracking-tight transition-transform duration-700 ease-out group-hover:scale-110 sm:text-8xl">
+                              {initials(member.name)}
+                            </span>
+                            <span className="pointer-events-none absolute -bottom-14 -right-10 h-40 w-40 rounded-full border-2 border-current opacity-15" />
+                            <span className="pointer-events-none absolute -bottom-6 -right-4 h-24 w-24 rounded-full border-2 border-current opacity-15" />
+                          </>
+                        )}
+
+                        <span className="absolute left-2.5 top-2.5 flex h-8 w-8 items-center justify-center border-2 border-void bg-void font-mono text-[10px] font-bold text-acid">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="absolute right-2.5 top-2.5 flex h-9 w-9 translate-y-1 items-center justify-center border-2 border-void bg-void text-acid opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7m0 0H8m9 0v9" />
                           </svg>
-                        </div>
-                      )}
-                      <div className="p-5 sm:p-8 text-center" style={{ transform: "translateZ(20px)" }}>
-                        <h2 className="mb-1 text-lg sm:text-xl font-bold text-primary group-hover:text-primary-dark transition-colors duration-300">
+                        </span>
+                        <span className="absolute bottom-2.5 left-2.5 right-2.5 inline-flex w-fit max-w-[calc(100%-1.25rem)] items-center gap-1.5 border-2 border-void bg-bone px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-void">
+                          <span className="inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-flare" />
+                          <span className="truncate">{member.role}</span>
+                        </span>
+                      </div>
+
+                      <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+                        <h2 className="font-grotesk text-lg font-bold leading-tight text-bone transition-colors duration-300 group-hover:text-acid">
                           {member.name}
                         </h2>
-                        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary/50">
-                          {member.role}
-                        </p>
                         {member.bio && (
-                          <p className="text-sm leading-relaxed text-zinc-500 line-clamp-2">
+                          <p className="mt-2 line-clamp-2 font-grotesk text-sm leading-relaxed text-bone/50">
                             {member.bio}
                           </p>
                         )}
-                        <div className="mt-4 flex items-center justify-center gap-1 text-sm font-semibold text-primary">
-                          <span>View Profile</span>
-                          <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                          </svg>
+                        <div className="mt-auto flex items-center justify-between border-t-2 border-bone/10 pt-4">
+                          <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-bone/70 transition-colors group-hover:text-acid">
+                            View profile
+                          </span>
+                          <span className="flex h-8 w-8 items-center justify-center border-2 border-bone/20 text-bone transition-all duration-300 group-hover:border-acid group-hover:bg-acid group-hover:text-void">
+                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                          </span>
                         </div>
                       </div>
                     </Link>
-                  </TiltCard>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      </SlideIn>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

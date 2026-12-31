@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import SlideIn from "@/app/components/slide-in";
-import TiltCard from "@/app/components/tilt-card";
+import PageHero, { EmptyState, NeoSpinner } from "@/app/components/page-hero";
+import Reveal from "@/app/components/reveal";
+import SectionLabel from "@/app/components/section-label";
 
 type Program = {
   id: string;
@@ -17,27 +18,27 @@ type Program = {
 
 const iconMap: Record<string, React.ReactNode> = {
   shield: (
-    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
     </svg>
   ),
   currency: (
-    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   ),
   handshake: (
-    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
     </svg>
   ),
   chart: (
-    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
     </svg>
   ),
   child: (
-    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
     </svg>
   ),
@@ -46,7 +47,7 @@ const iconMap: Record<string, React.ReactNode> = {
 function getIcon(icon: string | null): React.ReactNode {
   if (icon && iconMap[icon]) return iconMap[icon];
   return (
-    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
     </svg>
   );
@@ -64,89 +65,109 @@ export default function ProgramsPage() {
   }, []);
 
   return (
-    <div className="bg-white">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-primary pt-20 sm:pt-24">
-        <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/[0.03] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-white/[0.05] blur-3xl" />
+    <div className="bg-bone text-void">
+      <PageHero
+        index="03"
+        label="Programs & projects"
+        meta="Rights · Livelihoods · Protection"
+        title={
+          <>
+            Programs &amp;
+            <br />
+            <span className="text-flare">projects.</span>
+          </>
+        }
+        description="Discover our initiatives that empower marginalized communities and drive sustainable change across Sierra Leone."
+      />
 
-        <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-12 text-center sm:px-6 sm:pb-28 sm:pt-16">
-          <span className="animate-fade-in mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/80">
-            Our Work
-          </span>
-          <h1 className="animate-slide-up mb-4 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Programs & Projects
-          </h1>
-          <p className="animate-slide-up mx-auto max-w-2xl text-base text-white/70 sm:text-lg" style={{ animationDelay: "0.1s" }}>
-            Discover our initiatives that empower marginalized communities and drive sustainable change across Sierra Leone.
-          </p>
-        </div>
-      </section>
+      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-50" />
+        <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b-2 border-void pb-4">
+            <Reveal>
+              <SectionLabel tone="light">What we do</SectionLabel>
+            </Reveal>
+            <span className="kicker text-void/50">
+              {loading ? "Loading programs…" : `${String(programs.length).padStart(2, "0")} active program${programs.length === 1 ? "" : "s"}`}
+            </span>
+          </div>
 
-      {/* Programs Grid */}
-      <SlideIn>
-        <section className="py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            {loading ? (
-              <div className="flex items-center justify-center py-20">
-                <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
-              </div>
-            ) : programs.length === 0 ? (
-              <div className="py-20 text-center">
-                <p className="text-zinc-400">No programs published yet.</p>
-              </div>
-            ) : (
-              <div className="mx-auto max-w-md sm:max-w-none md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 flex flex-col">
-                {programs.map((program, i) => (
-                  <TiltCard key={program.id}>
-                    <Link
-                      href={`/programs/${program.slug}`}
-                      className="group block w-full border border-primary/10 bg-white shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
-                      style={{ animation: `slide-up 0.5s ease-out ${i * 0.08}s both` }}
-                    >
+          {loading ? (
+            <div className="flex items-center justify-center py-24">
+              <NeoSpinner />
+            </div>
+          ) : programs.length === 0 ? (
+            <EmptyState
+              title="No programs yet."
+              description="No programs have been published yet. Check back soon for updates on our work across Sierra Leone."
+            />
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {programs.map((program, i) => (
+                <Reveal key={program.id} delay={i * 70} direction="up" className="h-full">
+                  <Link
+                    href={`/programs/${program.slug}`}
+                    className="group flex h-full flex-col border-2 border-void bg-acid shadow-brutal transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_0_#3d84f7]"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-void bg-void">
                       {program.image ? (
-                        <div className="relative h-48 w-full overflow-hidden">
-                          <Image
-                            src={program.image}
-                            alt={program.title}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          />
-                          <div className="absolute inset-0 bg-white sm:bg-gradient-to-t sm:from-white sm:via-white/60 sm:to-transparent" />
-                        </div>
+                        <Image
+                          src={program.image}
+                          alt={program.title}
+                          fill
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        />
                       ) : (
-                        <div className="flex h-48 w-full items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
-                          <svg className="h-12 w-12 text-primary/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
-                          </svg>
-                        </div>
+                        <>
+                          <div className="absolute inset-0 bg-grid-dark opacity-80" />
+                          <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-flare/25 blur-3xl" />
+                          <span className="absolute inset-0 flex items-center justify-center font-display text-[6rem] leading-none text-bone/[0.08]">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 rotate-[-5deg] items-center justify-center border-2 border-void bg-flare text-void transition-transform duration-500 group-hover:rotate-0">
+                            {getIcon(program.icon)}
+                          </span>
+                        </>
                       )}
-                      <div className="p-5 sm:p-8" style={{ transform: "translateZ(20px)" }}>
-                        <div className="mb-4 sm:mb-5 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center bg-primary/10 text-primary mx-auto sm:mx-0">
+                      <span className="absolute left-3 top-3 border-2 border-void bg-acid px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-void">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="mb-4 flex items-center gap-3">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-void bg-void text-acid">
                           {getIcon(program.icon)}
-                        </div>
-                        <h2 className="mb-3 text-lg sm:text-xl font-bold text-primary text-center sm:text-left">
-                          {program.title}
-                        </h2>
-                        <p className="mb-4 text-sm leading-relaxed text-zinc-500 line-clamp-4 text-center sm:text-left">
+                        </span>
+                        <span className="kicker text-cobalt">Program</span>
+                      </div>
+                      <h2 className="font-display text-[1.7rem] uppercase leading-[0.95] text-void transition-colors duration-300 group-hover:text-cobalt sm:text-3xl">
+                        {program.title}
+                      </h2>
+                      {program.description && (
+                        <p className="mt-3 line-clamp-4 font-grotesk text-sm leading-relaxed text-void/65">
                           {program.description}
                         </p>
-                        <div className="flex items-center gap-1 text-sm font-semibold text-primary justify-center sm:justify-start">
-                          <span>Read More</span>
-                          <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      )}
+                      <div className="mt-auto flex items-center justify-between border-t-2 border-void/15 pt-4">
+                        <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void">
+                          Explore program
+                        </span>
+                        <span className="flex h-9 w-9 items-center justify-center border-2 border-void bg-void text-acid transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-flare group-hover:text-void">
+                          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                           </svg>
-                        </div>
+                        </span>
                       </div>
-                    </Link>
-                  </TiltCard>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      </SlideIn>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

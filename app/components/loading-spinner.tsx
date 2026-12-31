@@ -1,15 +1,17 @@
 export default function LoadingSpinner({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const sizeClasses = {
-    sm: "h-5 w-5 border-2",
-    md: "h-8 w-8 border-[3px]",
-    lg: "h-12 w-12 border-4",
-  };
+  const sizes = {
+    sm: { box: "h-8 w-8 p-1.5", bar: "h-4 w-4" },
+    md: { box: "h-12 w-12 p-2", bar: "h-6 w-6" },
+    lg: { box: "h-16 w-16 p-2.5", bar: "h-9 w-9" },
+  }[size];
 
   return (
-    <div className="flex items-center justify-center">
-      <div
-        className={`${sizeClasses[size]} animate-spin rounded-full border-primary/20 border-t-primary`}
-      />
-    </div>
+    <span
+      role="status"
+      aria-label="Loading"
+      className={`relative inline-flex items-center justify-center border-2 border-void bg-acid shadow-brutal-sm ${sizes.box}`}
+    >
+      <span className={`block animate-spin border-2 border-void border-t-flare ${sizes.bar}`} />
+    </span>
   );
 }

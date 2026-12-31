@@ -1,10 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { use } from "react";
-import SlideIn from "@/app/components/slide-in";
+import PageHero, { EmptyState, NeoSpinner, PageCta } from "@/app/components/page-hero";
+import Reveal from "@/app/components/reveal";
+import SectionLabel from "@/app/components/section-label";
 
 type Program = {
   id: string;
@@ -46,52 +47,6 @@ function formatContent(text: string | null): { heading: string; body: string[] }
   return blocks;
 }
 
-function DetailContent({ program }: { program: Program }) {
-  const blocks = formatContent(program.content);
-
-  return (
-    <div className="mx-auto max-w-4xl">
-      <div className="mb-6">
-        <Link href="/programs" className="inline-flex items-center gap-2 text-sm font-medium text-primary/60 transition-colors hover:text-primary">
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          Back to Programs
-        </Link>
-      </div>
-
-      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-        <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-        </svg>
-      </div>
-
-      <h1 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-primary sm:text-4xl lg:text-5xl">
-        {program.title}
-      </h1>
-
-      {program.description && (
-        <p className="mb-8 text-lg leading-relaxed text-zinc-500">
-          {program.description}
-        </p>
-      )}
-
-      <div className="space-y-6">
-        {blocks.map((block, i) => (
-          <div key={i} className="animate-slide-up" style={{ animationDelay: `${i * 0.05}s`, animationFillMode: "both" }}>
-            {block.heading && (
-              <h2 className="mb-3 text-2xl font-bold text-primary">{block.heading}</h2>
-            )}
-            {block.body.map((p, j) => (
-              <p key={j} className="mb-3 text-base leading-relaxed text-zinc-500 last:mb-0">{p}</p>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function ProgramDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const [program, setProgram] = useState<Program | null>(null);
@@ -110,79 +65,172 @@ export default function ProgramDetail({ params }: { params: Promise<{ slug: stri
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-white">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
+      <div className="flex min-h-[60vh] items-center justify-center bg-bone">
+        <NeoSpinner />
       </div>
     );
   }
 
   if (error || !program) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-white">
-        <p className="text-zinc-400">Program not found.</p>
-        <Link href="/programs" className="text-sm font-medium text-primary underline underline-offset-4">
-          Back to Programs
+      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-6 bg-bone px-4 py-20">
+        <EmptyState
+          title="Program not found."
+          description="The program you are looking for may have been moved or unpublished."
+        />
+        <Link
+          href="/programs"
+          className="group inline-flex items-center gap-3 border-2 border-void bg-void px-6 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid shadow-brutal transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"
+        >
+          <svg className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to programs
         </Link>
       </div>
     );
   }
 
+  const blocks = formatContent(program.content);
+
   return (
-    <div className="bg-white">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-primary pt-20 sm:pt-24">
-        <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/[0.03] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-white/[0.05] blur-3xl" />
-{program.image && (
-  <div className="absolute inset-0">
-    <Image
-      src={program.image}
-      alt={program.title}
-      fill
-      className="object-cover opacity-40"
-      sizes="100vw"
-      priority
-    />
-    <div className="absolute inset-0 bg-gradient-to-br from-primary/80 via-primary-dark/80 to-primary/80" />
-  </div>
-)}
-        <div className="relative mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
-          <span className="animate-fade-in mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/80">
-            Program Detail
-          </span>
-          <h1 className="animate-slide-up text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {program.title}
-          </h1>
+    <div className="bg-bone text-void">
+      <PageHero
+        index="03"
+        label="Program detail"
+        meta="Our work · Sierra Leone"
+        backgroundImage={program.image}
+        title={program.title}
+        description={program.description ?? undefined}
+      >
+        <Link
+          href="/programs"
+          className="inline-flex items-center gap-2.5 border-2 border-bone/30 px-5 py-3 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-bone transition-all duration-200 hover:border-acid hover:text-acid"
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          All programs
+        </Link>
+      </PageHero>
+
+      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-50" />
+        <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <Reveal direction="up" className="lg:col-span-8">
+              <article className="border-2 border-void bg-acid p-6 shadow-brutal sm:p-10">
+                <div className="mb-8 flex items-center gap-3 border-b-2 border-void/15 pb-5">
+                  <span className="kicker inline-flex items-center gap-2.5 border-2 border-void bg-void px-3 py-1.5 text-acid">
+                    <span className="inline-block h-1.5 w-1.5 animate-blink bg-flare" />
+                    Overview
+                  </span>
+                  <span className="kicker hidden text-void/45 sm:block">Program brief</span>
+                </div>
+
+                <div className="space-y-8">
+                  {blocks.length > 0 ? (
+                    blocks.map((block, i) => (
+                      <div key={i} className={i > 0 ? "border-t-2 border-void/10 pt-8" : ""}>
+                        {block.heading && (
+                          <h2 className="mb-4 font-display text-[clamp(1.8rem,3vw,2.6rem)] uppercase leading-[0.95] text-void">
+                            {block.heading}
+                          </h2>
+                        )}
+                        <div className="space-y-4">
+                          {block.body.map((p, j) => (
+                            <p key={j} className="font-grotesk text-base leading-relaxed text-void/70">
+                              {p}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="font-grotesk text-base leading-relaxed text-void/70">
+                      More details about this program are coming soon. Get in touch with our team to learn how you can support this work.
+                    </p>
+                  )}
+                </div>
+              </article>
+            </Reveal>
+
+            <Reveal direction="left" delay={100} className="lg:col-span-4">
+              <aside className="space-y-6 lg:sticky lg:top-28">
+                <div className="relative overflow-hidden border-2 border-void bg-void p-7 text-bone shadow-[8px_8px_0_0_#3d84f7]">
+                  <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-70" />
+                  <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-flare/25 blur-3xl" />
+                  <div className="relative">
+                    <SectionLabel tone="dark">Get involved</SectionLabel>
+                    <h2 className="mt-5 font-display text-3xl uppercase leading-[0.9] text-bone">
+                      Back this
+                      <br />
+                      <span className="text-acid">program.</span>
+                    </h2>
+                    <p className="mt-4 font-grotesk text-sm leading-relaxed text-bone/60">
+                      Your support helps us continue this work and reach more communities across Sierra Leone.
+                    </p>
+                    <div className="mt-7 flex flex-col gap-3">
+                      <Link
+                        href="/donate"
+                        className="group inline-flex items-center justify-between gap-3 border-2 border-void bg-acid px-5 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void shadow-[5px_5px_0_0_#3d84f7] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#3d84f7]"
+                      >
+                        Donate now
+                        <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </Link>
+                      <Link
+                        href="/contact"
+                        className="inline-flex items-center justify-between gap-3 border-2 border-bone/30 px-5 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-bone transition-all duration-200 hover:border-acid hover:text-acid"
+                      >
+                        Talk to our team
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-2 border-void bg-acid p-6 shadow-brutal">
+                  <h3 className="kicker text-void/50">At a glance</h3>
+                  <ul className="mt-4 space-y-3 font-grotesk text-sm text-void/75">
+                    <li className="flex items-start gap-3">
+                      <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rotate-45 bg-flare" />
+                      Community-led, rights-based approach
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rotate-45 bg-flare" />
+                      Working across Sierra Leone since 2003
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rotate-45 bg-flare" />
+                      Open to volunteers, partners and supporters
+                    </li>
+                  </ul>
+                </div>
+              </aside>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Content */}
-      <section className="py-16 sm:py-20">
-        <SlideIn>
-          <DetailContent program={program} />
-        </SlideIn>
-      </section>
-
-      {/* CTA */}
-      <SlideIn direction="up">
-        <section className="bg-primary py-16 text-center">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">Support Our Work</h2>
-            <p className="mb-8 text-base text-white/70 sm:text-lg">
-              Your support helps us continue these programs and reach more communities in need.
-            </p>
-            <Link
-              href="/donate"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-primary shadow-xl transition-all duration-300 hover:translate-y-[-2px] hover:shadow-2xl"
-            >
-              <span>Donate Now</span>
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Link>
-          </div>
-        </section>
-      </SlideIn>
+      <PageCta
+        kicker="Support our work"
+        title={
+          <>
+            Keep this work
+            <br />
+            <span className="text-acid">moving.</span>
+          </>
+        }
+        description="Your support helps us continue these programs and reach more communities in need."
+        primaryHref="/donate"
+        primaryLabel="Donate now"
+        secondaryHref="/programs"
+        secondaryLabel="All programs"
+      />
     </div>
   );
 }

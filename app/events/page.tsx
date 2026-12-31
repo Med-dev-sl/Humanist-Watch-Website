@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import SlideIn from "@/app/components/slide-in";
-import TiltCard from "@/app/components/tilt-card";
+import PageHero, { EmptyState, NeoSpinner } from "@/app/components/page-hero";
+import Reveal from "@/app/components/reveal";
+import SectionLabel from "@/app/components/section-label";
 
 type Event = {
   id: string;
@@ -26,6 +27,17 @@ function formatDate(date: string | null) {
   });
 }
 
+function dateParts(date: string | null) {
+  if (!date) return null;
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return null;
+  return {
+    day: d.toLocaleDateString("en-US", { day: "2-digit" }),
+    month: d.toLocaleDateString("en-US", { month: "short" }).toUpperCase(),
+    year: d.getFullYear(),
+  };
+}
+
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,107 +50,131 @@ export default function EventsPage() {
   }, []);
 
   return (
-    <div className="bg-white">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-primary pt-20 sm:pt-24">
-        <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/[0.03] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-white/[0.05] blur-3xl" />
+    <div className="bg-bone text-void">
+      <PageHero
+        index="05"
+        label="Events"
+        meta="Gather · Learn · Act"
+        title={
+          <>
+            Events &amp;
+            <br />
+            <span className="text-flare">activities.</span>
+          </>
+        }
+        description="Discover our community events, workshops, and outreach activities across Sierra Leone."
+      />
 
-        <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-12 text-center sm:px-6 sm:pb-28 sm:pt-16">
-          <span className="animate-fade-in mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/80">
-            Events
-          </span>
-          <h1 className="animate-slide-up mb-4 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Events & Activities
-          </h1>
-          <p className="animate-slide-up mx-auto max-w-2xl text-base text-white/70 sm:text-lg" style={{ animationDelay: "0.1s" }}>
-            Discover our community events, workshops, and outreach activities across Sierra Leone.
-          </p>
-        </div>
-      </section>
+      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-50" />
+        <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b-2 border-void pb-4">
+            <Reveal>
+              <SectionLabel tone="light">What&apos;s happening</SectionLabel>
+            </Reveal>
+            <span className="kicker text-void/50">
+              {loading ? "Loading events…" : `${String(events.length).padStart(2, "0")} event${events.length === 1 ? "" : "s"}`}
+            </span>
+          </div>
 
-      {/* Events Grid */}
-      <SlideIn>
-        <section className="py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            {loading ? (
-              <div className="flex items-center justify-center py-20">
-                <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
-              </div>
-            ) : events.length === 0 ? (
-              <div className="py-20 text-center">
-                <p className="text-zinc-400">No events published yet.</p>
-              </div>
-            ) : (
-              <div className="flex flex-col items-stretch gap-6 sm:gap-8 md:grid md:grid-cols-2 lg:grid-cols-3">
-                {events.map((event, i) => (
-                  <TiltCard key={event.id}>
+          {loading ? (
+            <div className="flex items-center justify-center py-24">
+              <NeoSpinner />
+            </div>
+          ) : events.length === 0 ? (
+            <EmptyState
+              title="No events yet."
+              description="No events have been published yet. Check back soon for community gatherings, workshops and outreach days."
+            />
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {events.map((event, i) => {
+                const parts = dateParts(event.date ?? event.createdAt);
+                return (
+                  <Reveal key={event.id} delay={i * 70} direction="up" className="h-full">
                     <Link
                       href={`/events/${event.slug}`}
-                      className="group block w-full border border-primary/10 bg-white shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
-                      style={{ animation: `slide-up 0.5s ease-out ${i * 0.08}s both` }}
+                      className="group flex h-full flex-col border-2 border-void bg-acid shadow-brutal transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_0_#3d84f7]"
                     >
-                      {event.image ? (
-                        <div className="relative h-48 w-full overflow-hidden">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-void bg-void">
+                        {event.image ? (
                           <Image
                             src={event.image}
                             alt={event.name}
                             fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           />
-                        </div>
-                      ) : (
-                        <div className="flex h-48 w-full items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
-                          <svg className="h-12 w-12 text-primary/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-                          </svg>
-                        </div>
-                      )}
-
-                      <div className="p-5 sm:p-8" style={{ transform: "translateZ(20px)" }}>
-                        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary/50">
-                          <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-                          </svg>
-                          {formatDate(event.date ?? event.createdAt)}
-                        </div>
-
-                        {event.location && (
-                          <div className="mb-2 flex items-center gap-1.5 text-xs text-primary/40">
-                            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                            </svg>
-                            {event.location}
-                          </div>
+                        ) : (
+                          <>
+                            <div className="absolute inset-0 bg-grid-dark opacity-80" />
+                            <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-flare/25 blur-3xl" />
+                            <span className="absolute -bottom-10 right-2 select-none font-display text-[9rem] uppercase leading-none text-bone/[0.06]">
+                              {(event.name || "E").slice(0, 1)}
+                            </span>
+                            <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 rotate-[-5deg] items-center justify-center border-2 border-void bg-flare text-void transition-transform duration-500 group-hover:rotate-0">
+                              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                              </svg>
+                            </span>
+                          </>
                         )}
+                        {parts && (
+                          <span className="absolute left-3 top-3 z-10 flex flex-col items-center border-2 border-void bg-acid px-2.5 py-1.5 leading-none text-void">
+                            <span className="font-display text-2xl leading-none">{parts.day}</span>
+                            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.1em]">{parts.month}</span>
+                          </span>
+                        )}
+                      </div>
 
-                        <h2 className="mb-3 text-lg sm:text-xl font-bold text-primary group-hover:text-primary-dark transition-colors duration-300 text-center sm:text-left">
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+                        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-cobalt">
+                          <span className="inline-flex items-center gap-1.5">
+                            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                            </svg>
+                            {formatDate(event.date ?? event.createdAt)}
+                          </span>
+                          {event.location && (
+                            <span className="inline-flex items-center gap-1.5 text-void/55">
+                              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                              </svg>
+                              {event.location}
+                            </span>
+                          )}
+                        </div>
+
+                        <h2 className="font-display text-[1.5rem] uppercase leading-[0.98] text-void transition-colors duration-300 group-hover:text-cobalt sm:text-[1.7rem]">
                           {event.name}
                         </h2>
 
                         {event.description && (
-                          <p className="text-sm leading-relaxed text-zinc-500 line-clamp-3 text-center sm:text-left">
+                          <p className="mt-3 line-clamp-3 font-grotesk text-sm leading-relaxed text-void/65">
                             {event.description}
                           </p>
                         )}
 
-                        <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-primary justify-center sm:justify-start">
-                          <span>View Event</span>
-                          <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                          </svg>
+                        <div className="mt-auto flex items-center justify-between border-t-2 border-void/15 pt-4">
+                          <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void">
+                            View event
+                          </span>
+                          <span className="flex h-9 w-9 items-center justify-center border-2 border-void bg-void text-acid transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-flare group-hover:text-void">
+                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                          </span>
                         </div>
                       </div>
                     </Link>
-                  </TiltCard>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      </SlideIn>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

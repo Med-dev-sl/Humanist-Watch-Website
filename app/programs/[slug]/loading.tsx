@@ -1,7 +1,9 @@
+import LoadingSpinner from "@/app/components/loading-spinner";
+
 export default function ProgramLoading() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-white">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
+    <div className="flex min-h-[60vh] items-center justify-center bg-bone">
+      <LoadingSpinner size="lg" />
     </div>
   );
 }
