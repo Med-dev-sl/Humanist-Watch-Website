@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import PageHero from "@/app/components/page-hero";
 import Reveal from "@/app/components/reveal";
