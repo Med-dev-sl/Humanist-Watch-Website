@@ -77,7 +77,7 @@ export default function Stats() {
                 </div>
 
                 <div className="relative flex items-center justify-between">
-                  <span className="kicker text-current/70">No. {String(i + 1).padStart(2, "0")}</span>
+                  <span className="kicker opacity-70">No. {String(i + 1).padStart(2, "0")}</span>
                   <span className="flex h-8 w-8 items-center justify-center border-2 border-current transition-transform duration-500 group-hover:rotate-45">
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7m0 0H8m9 0v9" />
@@ -95,7 +95,7 @@ export default function Stats() {
                   <p className="mt-5 max-w-[15rem] font-grotesk text-sm font-bold uppercase leading-snug tracking-[0.08em]">
                     {stat.label}
                   </p>
-                  <p className="mt-2 max-w-[16rem] font-grotesk text-sm leading-relaxed text-current/60">
+                  <p className="mt-2 max-w-[16rem] font-grotesk text-sm leading-relaxed opacity-60">
                     {stat.detail}
                   </p>
                 </div>

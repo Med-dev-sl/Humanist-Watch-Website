@@ -80,12 +80,12 @@ const FALLBACK_STORIES: Beneficiary[] = [
   },
 ];
 
-const avatarTones = [
-  "from-gold/70 via-cream to-coral/30",
-  "from-sage/50 via-sage-light to-cream",
-  "from-coral/40 via-cream to-gold/40",
-  "from-primary-light/40 via-cream to-sage/40",
-  "from-gold-light/60 via-cream to-sage/30",
+const cardTones = [
+  "bg-acid text-void",
+  "bg-bone text-void",
+  "bg-void text-acid",
+  "bg-cobalt text-bone",
+  "bg-bone text-void",
 ];
 
 export default function Stories() {
@@ -115,95 +115,102 @@ export default function Stories() {
   }, [selected]);
 
   return (
-    <section className="relative overflow-hidden bg-cream py-20 sm:py-24 lg:py-28">
-      <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-coral/[0.07] blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 bottom-10 h-96 w-96 rounded-full bg-sage/[0.1] blur-3xl" />
+    <section className="relative overflow-hidden border-b-2 border-void bg-flare py-20 text-void sm:py-24 lg:py-28">
+      <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-50" />
+      <div className="pointer-events-none absolute -right-10 top-4 select-none font-display text-[clamp(6rem,16vw,14rem)] uppercase leading-none text-stroke-void-soft" aria-hidden="true">
+        STORIES.
+      </div>
 
-      <div className="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <Reveal>
-              <SectionLabel>Impact stories</SectionLabel>
+              <SectionLabel tone="flare">05 / Impact stories</SectionLabel>
             </Reveal>
-            <Reveal delay={80}>
-              <h2 className="mt-6 text-balance font-heading text-[clamp(2.3rem,4.6vw,4rem)] font-bold leading-[1.03] tracking-[-0.02em] text-ink">
-                Real people. <span className="italic text-coral">Real change.</span>
+            <Reveal delay={70}>
+              <h2 className="mt-6 text-balance font-display text-[clamp(3rem,6.6vw,6.4rem)] uppercase leading-[0.84] tracking-[0.005em]">
+                Real people.
+                <br />
+                <span className="text-bone">Real change.</span>
               </h2>
             </Reveal>
           </div>
           <Reveal direction="left" delay={140} className="max-w-sm">
-            <p className="text-[15px] leading-relaxed text-ink-soft/75">
+            <p className="font-grotesk text-[15px] font-medium leading-relaxed text-void/80">
               Behind every statistic is a person, a family, a future reshaped.
               Meet some of the people whose lives have been transformed through
               our programs.
             </p>
-            <p className="mt-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
+            <p className="mt-4 inline-flex items-center gap-2.5 border-2 border-void bg-void px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-acid">
+              <span className="inline-block h-1.5 w-1.5 animate-blink bg-acid" />
               Tap a story to read more
             </p>
           </Reveal>
         </div>
       </div>
 
-      <Reveal delay={120} className="relative mt-12">
-        <Marquee duration={58} className="mask-fade-x-soft">
-          <div className="flex items-stretch gap-5 pr-5 sm:gap-6 sm:pr-6">
+      <Reveal delay={100} className="relative mt-12">
+        <Marquee duration={56} className="mask-fade-x-soft">
+          <div className="flex items-stretch gap-5 py-4 pr-5 sm:gap-7 sm:pr-7">
             {stories.map((story, i) => (
               <button
                 key={`${story.id}-${i}`}
                 onClick={() => setSelected(story)}
-                className="group/card relative w-[280px] shrink-0 rounded-[1.75rem] border border-ink/10 bg-paper p-2 text-left transition-all duration-500 hover:-translate-y-1.5 hover:border-ink/20 hover:shadow-card sm:w-[340px]"
+                className={`group/card relative w-[280px] shrink-0 border-2 border-void p-2.5 text-left shadow-brutal-lg transition-all duration-500 hover:-translate-y-2 hover:rotate-0 hover:shadow-[14px_14px_0_0_#07080a] sm:w-[330px] ${
+                  i % 2 === 0 ? "rotate-[1.4deg]" : "rotate-[-1.4deg]"
+                } ${i % 2 === 0 ? "bg-bone text-void" : "bg-void text-bone"}`}
               >
-                <div
-                  className={`relative h-44 w-full overflow-hidden rounded-[1.3rem] bg-gradient-to-br sm:h-48 ${
-                    avatarTones[i % avatarTones.length]
-                  }`}
-                >
+                <div className="relative h-44 w-full overflow-hidden border-2 border-void sm:h-48">
                   {story.image ? (
                     <Image
                       src={story.image}
                       alt={story.name}
                       fill
-                      sizes="340px"
+                      sizes="330px"
                       className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
                     />
                   ) : (
                     <>
-                      <div className="absolute inset-0 bg-dots-ink opacity-30" />
-                      <span className="absolute -bottom-6 right-2 select-none font-heading text-[9rem] font-bold leading-none text-ink/10 transition-transform duration-700 group-hover/card:-translate-y-1">
+                      <div className={`absolute inset-0 ${cardTones[i % cardTones.length]}`} />
+                      <div className="absolute inset-0 bg-grid-light opacity-40 mix-blend-overlay" />
+                      <span className="absolute -bottom-7 -right-1 select-none font-display text-[10rem] leading-none opacity-15 transition-transform duration-700 group-hover/card:-translate-y-1">
                         {story.name.charAt(0)}
                       </span>
-                      <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-white/60 font-heading text-3xl font-bold text-ink/70 backdrop-blur-sm transition-transform duration-500 group-hover/card:scale-110">
+                      <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 rotate-[-6deg] items-center justify-center border-2 border-void bg-bone font-display text-3xl text-void transition-transform duration-500 group-hover/card:rotate-0 group-hover/card:scale-110">
                         {story.name.charAt(0)}
                       </span>
                     </>
                   )}
-
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-paper/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-ink/70 backdrop-blur">
-                    <svg className="h-3 w-3 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                    </svg>
+                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 border-2 border-void bg-bone px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-void">
+                    <span className="inline-block h-1.5 w-1.5 rotate-45 bg-flare" />
                     {story.location ?? "Sierra Leone"}
                   </span>
                 </div>
 
-                <div className="flex flex-col p-4 sm:p-5">
-                  <div className="flex items-baseline gap-2">
-                    <h3 className="font-heading text-xl font-bold text-ink">{story.name}</h3>
+                <div className="flex flex-col p-3 pt-4 sm:p-4">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-display text-[1.65rem] uppercase leading-none">
+                      {story.name}
+                    </h3>
                     {story.age != null && (
-                      <span className="text-xs font-semibold text-ink/40">{story.age} yrs</span>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] opacity-50">
+                        {story.age} yrs
+                      </span>
                     )}
                   </div>
                   {story.description && (
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft/70">
+                    <p className="mt-2.5 line-clamp-2 font-grotesk text-sm leading-relaxed opacity-65">
                       {story.description}
                     </p>
                   )}
-                  <span className="mt-5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition-colors group-hover/card:text-coral">
+                  <span
+                    className={`mt-5 flex items-center justify-between border-t-2 pt-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] ${
+                      i % 2 === 0 ? "border-void/15" : "border-bone/20"
+                    }`}
+                  >
                     Read story
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink/5 transition-all duration-300 group-hover/card:translate-x-1 group-hover/card:bg-coral group-hover/card:text-cream">
-                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                    <span className="flex h-8 w-8 items-center justify-center border-2 border-current transition-all duration-300 group-hover/card:translate-x-1 group-hover/card:border-void group-hover/card:bg-flare group-hover/card:text-void">
+                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                       </svg>
                     </span>
@@ -218,82 +225,83 @@ export default function Stories() {
       {/* Story modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[140] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Story of ${selected.name}`}
         >
           <div
-            className="absolute inset-0 animate-fade-in bg-ink/65 backdrop-blur-sm"
+            className="absolute inset-0 animate-fade-in bg-void/80 backdrop-blur-sm"
             onClick={() => setSelected(null)}
           />
-          <div className="animate-panel-in relative z-10 max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-[2rem] border border-ink/10 bg-paper shadow-soft">
-            <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-gold/60 via-cream to-sage/40 sm:h-52">
+          <div className="animate-panel-in relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto border-2 border-void bg-bone text-void shadow-[10px_10px_0_0_#d9ff43]">
+            <div className="relative h-44 w-full overflow-hidden border-b-2 border-void bg-acid sm:h-52">
               {selected.image ? (
                 <Image
                   src={selected.image}
                   alt={selected.name}
                   fill
-                  sizes="(max-width: 640px) 100vw, 512px"
+                  sizes="(max-width: 640px) 100vw, 576px"
                   className="object-cover"
                 />
               ) : (
                 <>
-                  <div className="absolute inset-0 bg-dots-ink opacity-30" />
-                  <span className="absolute -bottom-8 right-4 select-none font-heading text-[12rem] font-bold leading-none text-ink/10">
+                  <div className="absolute inset-0 bg-grid-light opacity-50" />
+                  <span className="absolute -bottom-10 right-3 select-none font-display text-[13rem] leading-none text-void/15">
                     {selected.name.charAt(0)}
+                  </span>
+                  <span className="absolute left-6 top-1/2 -translate-y-1/2 -rotate-6 border-2 border-void bg-void px-5 py-3 font-display text-4xl uppercase text-acid">
+                    {selected.name.split(" ")[0]}
                   </span>
                 </>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
               <button
                 onClick={() => setSelected(null)}
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-paper/90 text-ink backdrop-blur transition-all duration-300 hover:rotate-90 hover:bg-paper"
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border-2 border-void bg-bone text-void transition-all duration-300 hover:rotate-90 hover:bg-flare"
                 aria-label="Close story"
               >
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
-              <div className="absolute bottom-4 left-5 right-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-ink">
-                  <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                  </svg>
-                  {selected.location ?? "Sierra Leone"}
-                </span>
-              </div>
+              <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 border-2 border-void bg-void px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-acid">
+                <span className="inline-block h-1.5 w-1.5 rotate-45 bg-flare" />
+                {selected.location ?? "Sierra Leone"}
+              </span>
             </div>
 
             <div className="p-6 sm:p-8">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="font-heading text-3xl font-bold text-ink">{selected.name}</h3>
+                <h3 className="font-display text-4xl uppercase leading-none sm:text-5xl">
+                  {selected.name}
+                </h3>
                 {selected.age != null && (
-                  <span className="text-sm font-semibold text-ink/45">{selected.age} years old</span>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-void/50">
+                    {selected.age} years old
+                  </span>
                 )}
               </div>
               {selected.description && (
-                <p className="mt-2 text-sm font-semibold leading-relaxed text-coral">
+                <p className="mt-3 font-grotesk text-sm font-bold leading-relaxed text-flare">
                   {selected.description}
                 </p>
               )}
               {selected.story ? (
-                <div className="mt-5 rounded-2xl border-l-2 border-gold bg-cream/70 p-5">
-                  <p className="text-[15px] leading-relaxed text-ink-soft/85">{selected.story}</p>
+                <div className="mt-5 border-2 border-void bg-white p-5">
+                  <p className="font-grotesk text-[15px] leading-relaxed text-void/80">
+                    {selected.story}
+                  </p>
                 </div>
               ) : (
-                <p className="mt-5 text-[15px] leading-relaxed text-ink-soft/75">
+                <p className="mt-5 font-grotesk text-[15px] leading-relaxed text-void/65">
                   More details about this story will be shared soon.
                 </p>
               )}
-              <div className="mt-6 flex items-center justify-between gap-4 border-t border-ink/10 pt-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/40">
-                  Every story starts with support
-                </p>
+              <div className="mt-6 flex items-center justify-between gap-4 border-t-2 border-void/15 pt-5">
+                <p className="kicker text-void/45">Every story starts with support</p>
                 <button
                   onClick={() => setSelected(null)}
-                  className="rounded-full bg-ink px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-primary"
+                  className="border-2 border-void bg-void px-5 py-2.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-acid transition-all duration-200 hover:bg-acid hover:text-void"
                 >
                   Close
                 </button>

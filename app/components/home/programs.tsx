@@ -70,11 +70,11 @@ const FALLBACK_PROGRAMS: Program[] = [
 ];
 
 const accents = [
-  { chip: "bg-gold text-ink", glow: "from-gold/40 via-gold/10 to-transparent", text: "text-gold" },
-  { chip: "bg-sage text-cream", glow: "from-sage/45 via-sage/10 to-transparent", text: "text-sage-light" },
-  { chip: "bg-coral text-cream", glow: "from-coral/40 via-coral/10 to-transparent", text: "text-coral" },
-  { chip: "bg-primary-light text-cream", glow: "from-primary-light/50 via-primary-light/10 to-transparent", text: "text-primary-light" },
-  { chip: "bg-gold-light text-ink", glow: "from-gold-light/40 via-gold-light/10 to-transparent", text: "text-gold-light" },
+  { block: "bg-acid", ink: "text-void", ring: "border-acid", label: "text-acid", glow: "from-acid/30" },
+  { block: "bg-flare", ink: "text-void", ring: "border-flare", label: "text-flare", glow: "from-flare/30" },
+  { block: "bg-cobalt", ink: "text-bone", ring: "border-cobalt", label: "text-cobalt", glow: "from-cobalt/40" },
+  { block: "bg-bone", ink: "text-void", ring: "border-bone", label: "text-bone", glow: "from-bone/20" },
+  { block: "bg-acid", ink: "text-void", ring: "border-acid", label: "text-acid", glow: "from-acid/30" },
 ];
 
 function ProgramIcon({ icon, className = "h-7 w-7" }: { icon: string | null; className?: string }) {
@@ -83,7 +83,7 @@ function ProgramIcon({ icon, className = "h-7 w-7" }: { icon: string | null; cla
     fill: "none",
     viewBox: "0 0 24 24",
     stroke: "currentColor",
-    strokeWidth: 1.5,
+    strokeWidth: 1.6,
     "aria-hidden": true,
   } as const;
 
@@ -156,37 +156,38 @@ export default function Programs() {
   return (
     <section
       id="programs"
-      className="relative overflow-hidden bg-ink py-20 text-cream sm:py-24 lg:py-32"
+      className="relative overflow-hidden border-y-2 border-void bg-carbon py-20 text-bone sm:py-24 lg:py-32"
     >
-      <div className="pointer-events-none absolute inset-0 bg-dots-cream opacity-40" />
-      <div className="pointer-events-none absolute -left-32 top-20 h-96 w-96 animate-blob rounded-full bg-gold/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-[28rem] w-[28rem] animate-blob rounded-full bg-sage/20 blur-3xl [animation-delay:-7s]" />
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-70" />
+      <div className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-acid/[0.07] blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-cobalt/20 blur-3xl" />
 
-      <div className="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <Reveal>
-              <SectionLabel tone="dark">What we do</SectionLabel>
+              <SectionLabel tone="dark">04 / What we do</SectionLabel>
             </Reveal>
-            <Reveal delay={80}>
-              <h2 className="mt-6 text-balance font-heading text-[clamp(2.3rem,4.6vw,4rem)] font-bold leading-[1.03] tracking-[-0.02em] text-cream">
-                Programs that move{" "}
-                <span className="italic text-gold">communities</span> forward.
+            <Reveal delay={70}>
+              <h2 className="mt-6 text-balance font-display text-[clamp(3rem,6.4vw,6.2rem)] uppercase leading-[0.84] tracking-[0.005em] text-bone">
+                Five fronts.
+                <br />
+                <span className="text-acid">One fight.</span>
               </h2>
             </Reveal>
           </div>
-          <Reveal direction="left" delay={160} className="lg:max-w-sm">
-            <p className="text-[15px] leading-relaxed text-cream/55">
+          <Reveal direction="left" delay={140} className="max-w-sm">
+            <p className="font-grotesk text-[15px] leading-relaxed text-bone/55">
               HUWASAL works in highly deprived and often isolated communities —
               turning local insight into lasting change across Sierra Leone.
             </p>
             <Link
               href="/programs"
-              className="group mt-5 inline-flex items-center gap-2.5 rounded-full border border-cream/20 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:border-gold hover:bg-gold hover:text-ink"
+              className="group mt-5 inline-flex items-center gap-3 border-2 border-bone/25 px-5 py-3 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-bone transition-all duration-200 hover:border-acid hover:bg-acid hover:text-void"
             >
               View all programs
-              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
             </Link>
@@ -194,153 +195,164 @@ export default function Programs() {
         </div>
 
         {/* Explorer */}
-        <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* List */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <Reveal direction="right">
-              <ul className="border-t border-cream/10" role="tablist" aria-label="Programs">
+              <ul className="border-t-2 border-bone/15" role="tablist" aria-label="Programs">
                 {programs.map((program, i) => {
                   const isActive = i === activeIndex;
-                  const a = accents[i % accents.length];
                   return (
-                    <li key={program.id} className="border-b border-cream/10">
+                    <li key={program.id} className="border-b-2 border-bone/15">
                       <button
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveIndex(i)}
                         onMouseEnter={() => setActiveIndex(i)}
-                        className="group flex w-full items-center gap-4 py-4 text-left sm:gap-5 sm:py-5"
+                        className={`group relative flex w-full items-start gap-4 py-5 text-left transition-colors duration-300 sm:gap-6 sm:py-6 ${
+                          isActive ? "bg-bone/[0.035]" : ""
+                        }`}
                       >
                         <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-black tracking-wider transition-all duration-500 sm:h-9 sm:w-9 ${
-                            isActive
-                              ? "bg-gold text-ink"
-                              : "border border-cream/15 text-cream/40 group-hover:border-cream/40 group-hover:text-cream"
+                          className={`absolute bottom-0 left-0 top-0 w-1 transition-all duration-500 ${
+                            isActive ? "bg-acid" : "bg-transparent"
+                          }`}
+                        />
+                        <span
+                          className={`pl-3 font-display text-3xl leading-none transition-colors duration-300 sm:pl-4 sm:text-4xl ${
+                            isActive ? "text-acid" : "text-bone/25 group-hover:text-bone/55"
                           }`}
                         >
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span
-                          className={`flex-1 font-heading text-lg font-semibold leading-snug transition-all duration-500 sm:text-[1.35rem] ${
-                            isActive
-                              ? "translate-x-1 text-cream"
-                              : "text-cream/45 group-hover:translate-x-1 group-hover:text-cream/80"
-                          }`}
-                        >
-                          {program.title}
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={`block font-grotesk text-base font-bold leading-snug transition-all duration-300 sm:text-lg ${
+                              isActive
+                                ? "text-bone"
+                                : "text-bone/45 group-hover:translate-x-1 group-hover:text-bone/85"
+                            }`}
+                          >
+                            {program.title}
+                          </span>
+                          {isActive && (
+                            <span className="mt-3 block animate-panel-in font-grotesk text-sm leading-relaxed text-bone/55 lg:hidden">
+                              {program.description ||
+                                (program.content ? program.content.slice(0, 220) : "")}
+                            </span>
+                          )}
                         </span>
                         <span
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-500 ${
+                          className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border-2 transition-all duration-300 ${
                             isActive
-                              ? `${a.text} translate-x-0 opacity-100`
-                              : "-translate-x-2 text-cream/40 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                              ? "rotate-45 border-acid bg-acid text-void"
+                              : "border-bone/20 text-bone/40 group-hover:border-bone/50 group-hover:text-bone"
                           }`}
                         >
-                          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                           </svg>
                         </span>
                       </button>
-
-                      {/* Mobile active description */}
-                      {isActive && (
-                        <p className="animate-panel-in pb-5 pl-12 pr-2 text-sm leading-relaxed text-cream/55 sm:pl-14 lg:hidden">
-                          {description}
-                        </p>
-                      )}
                     </li>
                   );
                 })}
               </ul>
 
-              {/* Progress bars */}
+              {/* Progress */}
               <div className="mt-7 flex items-center gap-2">
                 {programs.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => setActiveIndex(i)}
                     aria-label={`Show program ${i + 1}`}
-                    className={`h-1 rounded-full transition-all duration-500 ${
-                      i === activeIndex ? "w-10 bg-gold" : "w-4 bg-cream/15 hover:bg-cream/35"
+                    className={`h-1.5 transition-all duration-500 ${
+                      i === activeIndex ? "w-12 bg-acid" : "w-5 bg-bone/15 hover:bg-bone/35"
                     }`}
                   />
                 ))}
-                <span className="ml-auto text-[11px] font-bold uppercase tracking-[0.2em] text-cream/35">
+                <span className="ml-auto font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-bone/35">
                   {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                 </span>
               </div>
             </Reveal>
           </div>
 
-          {/* Detail panel */}
-          <div className="lg:col-span-7">
+          {/* Preview panel */}
+          <div className="lg:col-span-6">
             <Reveal direction="left" delay={90}>
               <div
                 key={active.id}
-                className="animate-panel-in relative overflow-hidden rounded-[2rem] border border-cream/10 bg-cream/[0.04] p-3 backdrop-blur-sm sm:rounded-[2.5rem] sm:p-4"
+                className="animate-panel-in relative border-2 border-bone/20 bg-void shadow-[10px_10px_0_0_rgba(217,255,67,0.85)]"
               >
-                <div className="relative h-56 overflow-hidden rounded-[1.5rem] sm:h-64 lg:h-72 sm:rounded-[1.9rem]">
+                {/* Window chrome */}
+                <div className="flex items-center justify-between border-b-2 border-bone/20 px-4 py-3">
+                  <span className="kicker text-acid">
+                    Focus_{String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+                  </span>
+                  <span className="flex gap-1.5">
+                    <span className="h-2.5 w-2.5 bg-flare" />
+                    <span className="h-2.5 w-2.5 bg-acid" />
+                    <span className="h-2.5 w-2.5 bg-bone/30" />
+                  </span>
+                </div>
+
+                {/* Visual */}
+                <div className="relative h-60 overflow-hidden border-b-2 border-bone/20 bg-carbon sm:h-72">
                   {active.image ? (
                     <>
                       <Image
                         src={active.image}
                         alt={active.title}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 55vw"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-void/85 via-void/10 to-transparent" />
                     </>
                   ) : (
                     <>
+                      <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} via-carbon to-carbon`} />
+                      <div className="absolute inset-0 bg-grid-dark opacity-80" />
                       <div
-                        className={`absolute inset-0 bg-gradient-to-br ${accent.glow} to-ink`}
-                      />
-                      <div className="absolute inset-0 bg-dots-cream opacity-40" />
-                      <div
-                        className={`absolute -right-8 -top-10 select-none font-heading text-[11rem] font-bold leading-none text-cream/[0.05] sm:text-[14rem]`}
+                        className="pointer-events-none absolute -right-4 -top-8 select-none font-display text-[12rem] leading-none text-bone/[0.06] sm:text-[15rem]"
+                        aria-hidden="true"
                       >
                         {String(activeIndex + 1).padStart(2, "0")}
                       </div>
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span
-                          className={`flex h-24 w-24 items-center justify-center rounded-[2rem] shadow-2xl transition-transform duration-700 group-hover:scale-105 sm:h-28 sm:w-28 ${accent.chip}`}
+                          className={`flex h-24 w-24 rotate-[-4deg] items-center justify-center border-2 border-void shadow-brutal-sm transition-transform duration-700 hover:rotate-0 sm:h-28 sm:w-28 ${accent.block} ${accent.ink}`}
                         >
-                          <ProgramIcon icon={active.icon} className="h-11 w-11 sm:h-12 sm:w-12" />
+                          <ProgramIcon icon={active.icon} className="h-12 w-12 sm:h-14 sm:w-14" />
                         </span>
                       </div>
-                      <div className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cream/10 sm:h-60 sm:w-60" />
-                      <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cream/10 sm:h-80 sm:w-80" />
                     </>
                   )}
 
-                  <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-cream/15 bg-ink/50 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-cream/80 backdrop-blur">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                    Focus area {String(activeIndex + 1).padStart(2, "0")}
-                  </div>
-
                   <span
-                    className={`absolute bottom-4 left-4 flex h-11 w-11 items-center justify-center rounded-2xl shadow-lg sm:h-12 sm:w-12 ${accent.chip}`}
+                    className={`absolute left-4 top-4 flex h-11 w-11 items-center justify-center border-2 border-void shadow-brutal-sm ${accent.block} ${accent.ink}`}
                   >
                     <ProgramIcon icon={active.icon} className="h-6 w-6" />
                   </span>
                 </div>
 
-                <div className="px-3 pb-4 pt-6 sm:px-6 sm:pb-6 sm:pt-7">
-                  <h3 className="max-w-xl font-heading text-2xl font-semibold leading-tight text-cream sm:text-[1.9rem]">
+                {/* Copy */}
+                <div className="p-6 sm:p-8">
+                  <h3 className="font-grotesk text-xl font-bold leading-snug text-bone sm:text-2xl">
                     {active.title}
                   </h3>
-                  <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-cream/60">
+                  <p className="mt-3.5 font-grotesk text-[15px] leading-relaxed text-bone/60">
                     {description}
                   </p>
 
-                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-cream/10 pt-5">
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t-2 border-bone/15 pt-6">
                     <Link
                       href={`/programs/${active.slug}`}
-                      className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light"
+                      className="group inline-flex items-center gap-3 border-2 border-void bg-acid px-6 py-3.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void shadow-[5px_5px_0_0_#ff5b2e] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#ff5b2e]"
                     >
                       Explore this program
-                      <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                      <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                       </svg>
                     </Link>
@@ -349,18 +361,18 @@ export default function Programs() {
                       <button
                         onClick={() => go(-1)}
                         aria-label="Previous program"
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-all duration-300 hover:border-gold hover:bg-gold hover:text-ink"
+                        className="flex h-11 w-11 items-center justify-center border-2 border-bone/25 text-bone/70 transition-all duration-200 hover:border-acid hover:bg-acid hover:text-void"
                       >
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                         </svg>
                       </button>
                       <button
                         onClick={() => go(1)}
                         aria-label="Next program"
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-all duration-300 hover:border-gold hover:bg-gold hover:text-ink"
+                        className="flex h-11 w-11 items-center justify-center border-2 border-bone/25 text-bone/70 transition-all duration-200 hover:border-acid hover:bg-acid hover:text-void"
                       >
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
                       </button>

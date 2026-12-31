@@ -226,39 +226,40 @@ export default function Newsroom() {
   const featuredDate = featured ? dateParts(featured.dateValue) : null;
 
   return (
-    <section className="relative overflow-hidden bg-paper py-20 sm:py-24 lg:py-32">
-      <div className="pointer-events-none absolute -left-40 top-16 h-96 w-96 rounded-full bg-gold/[0.08] blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-sage/[0.1] blur-3xl" />
+    <section className="relative overflow-hidden border-b-2 border-void bg-bone py-20 text-void sm:py-24 lg:py-32">
+      <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-50" />
 
-      <div className="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <Reveal>
-              <SectionLabel>Newsroom</SectionLabel>
+              <SectionLabel tone="light">06 / Newsroom</SectionLabel>
             </Reveal>
-            <Reveal delay={80}>
-              <h2 className="mt-6 text-balance font-heading text-[clamp(2.3rem,4.6vw,4rem)] font-bold leading-[1.03] tracking-[-0.02em] text-ink">
-                Gather with us. <span className="italic text-coral">Stay inspired.</span>
+            <Reveal delay={70}>
+              <h2 className="mt-6 text-balance font-display text-[clamp(3rem,6.4vw,6.2rem)] uppercase leading-[0.84] tracking-[0.005em]">
+                Gather with us.
+                <br />
+                <span className="relative inline-block">
+                  <span className="absolute inset-x-[-0.04em] bottom-[0.05em] top-[0.12em] -z-0 rotate-[-1deg] bg-flare" />
+                  <span className="relative z-10 text-void">Stay inspired.</span>
+                </span>
               </h2>
             </Reveal>
           </div>
 
           <Reveal direction="left" delay={140} className="flex flex-col items-start gap-4 lg:items-end">
-            <div className="relative grid grid-cols-2 rounded-full border border-ink/10 bg-white/70 p-1.5 shadow-sm backdrop-blur">
+            <div className="relative grid grid-cols-2 border-2 border-void bg-white">
               <span
-                className="absolute inset-y-1.5 left-1.5 rounded-full bg-ink shadow-sm transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{
-                  width: "calc(50% - 6px)",
-                  transform: tab === "events" ? "translateX(0)" : "translateX(100%)",
-                }}
+                className="absolute inset-y-0 left-0 w-1/2 bg-void transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                style={{ transform: tab === "events" ? "translateX(0)" : "translateX(100%)" }}
               />
               {(Object.keys(tabs) as TabKey[]).map((key) => (
                 <button
                   key={key}
                   onClick={() => setTab(key)}
                   aria-pressed={tab === key}
-                  className={`relative z-10 rounded-full px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors duration-300 sm:px-7 ${
-                    tab === key ? "text-cream" : "text-ink/55 hover:text-ink"
+                  className={`relative z-10 px-5 py-3 font-grotesk text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 sm:px-7 ${
+                    tab === key ? "text-acid" : "text-void/55 hover:text-void"
                   }`}
                 >
                   {tabs[key].label}
@@ -267,28 +268,26 @@ export default function Newsroom() {
             </div>
             <Link
               href={config.href}
-              className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink/60 transition-colors hover:text-ink"
+              className="group inline-flex items-center gap-2.5 border-b-2 border-void pb-1 font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-void transition-colors hover:border-flare hover:text-flare"
             >
               {config.cta}
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/15 transition-all duration-300 group-hover:border-gold group-hover:bg-gold">
-                <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </span>
+              <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
             </Link>
           </Reveal>
         </div>
 
-        <div key={tab} className="mt-12 grid animate-panel-in gap-8 lg:grid-cols-12 lg:gap-10">
+        <div key={tab} className="mt-12 grid animate-panel-in gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Featured */}
           <div className="lg:col-span-7">
             {featured ? (
               <Reveal>
                 <Link
                   href={featured.href}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-cream/60 p-2.5 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-ink/20 hover:shadow-card sm:rounded-[2.5rem]"
+                  className="group flex h-full flex-col border-2 border-void bg-void p-2.5 text-bone shadow-brutal-acid transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_0_#d9ff43]"
                 >
-                  <div className="relative h-60 w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-sage-light via-cream to-gold/40 sm:h-72 sm:rounded-[2rem] lg:h-80">
+                  <div className="relative h-60 w-full overflow-hidden border-2 border-void bg-carbon sm:h-72 lg:h-80">
                     {featured.image ? (
                       <Image
                         src={featured.image}
@@ -299,17 +298,18 @@ export default function Newsroom() {
                       />
                     ) : (
                       <>
-                        <div className="absolute inset-0 bg-dots-ink opacity-35" />
-                        <span className="absolute -bottom-10 right-4 select-none font-heading text-[13rem] font-bold leading-none text-ink/[0.07] sm:text-[16rem]">
+                        <div className="absolute inset-0 bg-grid-dark opacity-80" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-acid/20 via-transparent to-cobalt/30" />
+                        <span className="absolute -bottom-10 right-4 select-none font-display text-[12rem] leading-none text-bone/[0.07] sm:text-[15rem]">
                           {tab === "events" ? "E" : "N"}
                         </span>
-                        <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-3xl bg-ink text-gold shadow-xl transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-6">
+                        <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 rotate-[-6deg] items-center justify-center border-2 border-void bg-acid text-void shadow-brutal-flare transition-transform duration-700 group-hover:rotate-0 group-hover:scale-110">
                           {tab === "events" ? (
-                            <svg className="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                            <svg className="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7} aria-hidden="true">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                             </svg>
                           ) : (
-                            <svg className="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                            <svg className="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7} aria-hidden="true">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
                             </svg>
                           )}
@@ -317,43 +317,43 @@ export default function Newsroom() {
                       </>
                     )}
 
-                    <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-ink/75 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-cream backdrop-blur">
-                      <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                      Featured {config.noun.toLowerCase()}
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-2 border-2 border-void bg-bone px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-void">
+                      <span className="inline-block h-1.5 w-1.5 animate-blink bg-flare" />
+                      Featured {config.noun}
                     </span>
 
                     {featuredDate && (
-                      <div className="absolute bottom-4 right-4 flex flex-col items-center rounded-2xl bg-paper/95 px-4 py-2.5 text-center shadow-lg backdrop-blur">
-                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-coral">
+                      <div className="absolute bottom-4 right-4 flex h-16 w-16 flex-col items-center justify-center border-2 border-void bg-acid text-void sm:h-20 sm:w-20">
+                        <span className="font-mono text-[9px] font-bold uppercase tracking-[0.14em]">
                           {featuredDate.month}
                         </span>
-                        <span className="font-heading text-2xl font-bold leading-none text-ink">
+                        <span className="font-display text-2xl leading-none sm:text-3xl">
                           {featuredDate.day}
                         </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-6 sm:pb-5 sm:pt-7">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/45">
-                      {featuredDate && <span>{featuredDate.full}</span>}
-                      <span className="hidden h-1 w-1 rounded-full bg-ink/25 sm:block" />
+                  <div className="flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-6 sm:pb-5">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-bone/45">
+                      {featuredDate && <span className="text-acid">{featuredDate.full}</span>}
+                      <span className="hidden h-1 w-1 rotate-45 bg-flare sm:block" />
                       <span>{featured.meta}</span>
                     </div>
-                    <h3 className="mt-4 max-w-2xl font-heading text-2xl font-bold leading-tight tracking-tight text-ink transition-colors duration-300 group-hover:text-primary sm:text-[2rem]">
+                    <h3 className="mt-4 max-w-2xl font-grotesk text-2xl font-bold leading-tight tracking-tight text-bone transition-colors duration-300 group-hover:text-acid sm:text-[2rem]">
                       {featured.title}
                     </h3>
                     {featured.description && (
-                      <p className="mt-3 line-clamp-3 max-w-2xl text-[15px] leading-relaxed text-ink-soft/70">
+                      <p className="mt-3 line-clamp-3 max-w-2xl font-grotesk text-[15px] leading-relaxed text-bone/55">
                         {featured.description}
                       </p>
                     )}
-                    <div className="mt-6 flex items-center justify-between border-t border-ink/10 pt-5">
-                      <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink">
+                    <div className="mt-6 flex items-center justify-between border-t-2 border-bone/15 pt-5">
+                      <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-bone">
                         {tab === "events" ? "View event details" : "Read the full story"}
                       </span>
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-gold transition-all duration-500 group-hover:rotate-[-45deg] group-hover:bg-gold group-hover:text-ink">
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                      <span className="flex h-11 w-11 items-center justify-center border-2 border-acid bg-acid text-void transition-transform duration-500 group-hover:rotate-45">
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg>
                       </span>
@@ -362,7 +362,7 @@ export default function Newsroom() {
                 </Link>
               </Reveal>
             ) : (
-              <div className="flex h-full min-h-[20rem] items-center justify-center rounded-[2.5rem] border border-dashed border-ink/15 text-sm text-ink/50">
+              <div className="flex h-full min-h-[20rem] items-center justify-center border-2 border-dashed border-void/25 font-grotesk text-sm text-void/50">
                 {config.empty}
               </div>
             )}
@@ -374,29 +374,29 @@ export default function Newsroom() {
               {rest.map((item, i) => {
                 const dp = dateParts(item.dateValue);
                 return (
-                  <Reveal key={item.id} direction="left" delay={100 + i * 90}>
+                  <Reveal key={item.id} direction="left" delay={90 + i * 80}>
                     <Link
                       href={item.href}
-                      className="group flex items-center gap-4 border-b border-ink/10 py-5 first:border-t first:border-ink/10 sm:gap-5 sm:py-6"
+                      className="group flex items-center gap-4 border-b-2 border-void/15 py-5 transition-colors duration-300 sm:gap-5 sm:py-6"
                     >
-                      <span className="flex w-10 shrink-0 flex-col items-center text-center sm:w-12">
+                      <span className="flex w-11 shrink-0 flex-col items-center text-center sm:w-12">
                         {dp ? (
                           <>
-                            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-coral">
+                            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-flare">
                               {dp.month}
                             </span>
-                            <span className="font-heading text-2xl font-bold leading-none text-ink">
+                            <span className="font-display text-3xl leading-none text-void">
                               {dp.day}
                             </span>
                           </>
                         ) : (
-                          <span className="font-heading text-2xl font-bold text-ink/30">
+                          <span className="font-display text-2xl text-void/25">
                             {String(i + 2).padStart(2, "0")}
                           </span>
                         )}
                       </span>
 
-                      <span className="hidden h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-gold/40 via-cream to-sage/30 sm:block">
+                      <span className="hidden h-14 w-14 shrink-0 overflow-hidden border-2 border-void bg-acid sm:block">
                         {item.image ? (
                           <Image
                             src={item.image}
@@ -406,23 +406,23 @@ export default function Newsroom() {
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                           />
                         ) : (
-                          <span className="flex h-full w-full items-center justify-center font-heading text-lg font-bold text-ink/30">
+                          <span className="flex h-full w-full items-center justify-center font-display text-xl text-void">
                             {item.title.charAt(0)}
                           </span>
                         )}
                       </span>
 
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
+                        <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-void/40">
                           {item.meta}
                         </span>
-                        <span className="mt-1 block font-heading text-lg font-semibold leading-snug text-ink transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
+                        <span className="mt-1 block font-grotesk text-base font-bold leading-snug text-void transition-all duration-300 group-hover:translate-x-1 group-hover:text-flare sm:text-[17px]">
                           {item.title}
                         </span>
                       </span>
 
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink/50 transition-all duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-gold">
-                        <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-void/20 text-void transition-all duration-300 group-hover:border-void group-hover:bg-void group-hover:text-acid">
+                        <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg>
                       </span>
@@ -431,25 +431,24 @@ export default function Newsroom() {
                 );
               })}
 
-              {/* Small quote / callout card */}
-              <Reveal direction="left" delay={100 + rest.length * 90} className="mt-auto pt-8">
-                <div className="relative overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink p-6 text-cream">
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold/20 blur-2xl" />
-                  <div className="pointer-events-none absolute inset-0 bg-dots-cream opacity-30" />
-                  <p className="relative font-heading text-xl font-semibold leading-snug">
-                    &ldquo;Every helping hand can uplift a community and shape a
-                    better future for all.&rdquo;
+              {/* Callout card */}
+              <Reveal direction="left" delay={90 + rest.length * 80} className="mt-auto pt-8">
+                <div className="relative overflow-hidden border-2 border-void bg-cobalt p-6 text-bone shadow-brutal">
+                  <div className="pointer-events-none absolute -right-6 -top-8 select-none font-display text-[9rem] leading-none text-bone/10">
+                    &ldquo;
+                  </div>
+                  <p className="relative font-grotesk text-lg font-bold leading-snug">
+                    Every helping hand can uplift a community and shape a better
+                    future for all.
                   </p>
-                  <div className="relative mt-5 flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-cream/45">
-                      Humanist Watch Salone
-                    </span>
+                  <div className="relative mt-5 flex items-center justify-between gap-4 border-t-2 border-bone/20 pt-4">
+                    <span className="kicker text-bone/60">Humanist Watch Salone</span>
                     <Link
                       href={config.href}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold transition-colors hover:text-gold-light"
+                      className="inline-flex items-center gap-1.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.14em] text-acid transition-colors hover:text-bone"
                     >
                       Explore
-                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                       </svg>
                     </Link>
